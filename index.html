@@ -311,9 +311,10 @@
   .about-text{ max-width: 46rem; font-size: 1.08rem; line-height: 1.7; color: color-mix(in oklab, var(--paper-foreground) 82%, transparent); }
   .about-text b{ color: var(--paper-foreground); font-weight: 600; }
   .stats-grid{ margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  @media (min-width: 640px){ .stats-grid{ grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 640px){ .stats-grid{ grid-template-columns: repeat(3, 1fr); } }
   .stat-card{ border: 2px solid var(--line); border-radius: 14px; padding: 18px; transition: border-color .25s ease; }
   .stat-card:hover{ border-color: var(--crimson); }
+  a.stat-card{ display: block; color: inherit; text-decoration: none; }
   .stat-card .value{ font-family: "Anton", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--crimson); }
   .stat-card .label{ margin-top: 4px; font-family: "Space Mono", monospace; font-size: .66rem; text-transform: uppercase; letter-spacing: .16em; color: color-mix(in oklab, var(--paper-foreground) 55%, transparent); }
 
@@ -519,12 +520,14 @@
         Full-stack dasturchi (Node.js / React / TypeScript). Tijorat loyihalarini ishlab chiqish, maʼlumotlar
         bazasini loyihalash va backend xizmatlarini optimallashtirish boʻyicha tajribaga egaman. Najot Taʼlim
         markazida 1 yildan buyon talabalarga Full Stack dasturlashni oʻrgataman va shu bilan birga bir nechta
-        startaplar uchun backend qismini ishlab chiqishda ishtirok etganman. Boshqa odamlarning kodini tez tushunaman, jamoada
+        startaplar uchun backend qismini ishlab chiqishda ishtirok etganman. Shuningdek, YTT kompaniyasida va frilans loyihalarda 8 oy dasturchi va Project Manager sifatida ishlaganman hamda Claude Academy’ning Claude Code 101 sertifikatiga egaman. Boshqa odamlarning kodini tez tushunaman, jamoada
         ishlay olaman va texnik darajamni doimiy oshirib boraman.
       </p>
       <div class="stats-grid">
         <div class="stat-card reveal"><p class="value">Najot Taʼlim</p><p class="label" data-i18n="statMentor">MENTOR</p></div>
         <div class="stat-card reveal"><p class="value" data-i18n="stat5mo">1 yil+</p><p class="label" data-i18n="statCommercial">TIJORAT TAJRIBA</p></div>
+        <div class="stat-card reveal"><p class="value" data-i18n="stat8mo">8 oy</p><p class="label" data-i18n="statDev">DASTURCHI · YTT / FRILANS</p></div>
+        <a class="stat-card reveal" href="https://academy.claude.com/badges/71268031-119d-4194-ba89-dd7a45a40818" target="_blank" rel="noopener"><p class="value">Claude Code 101</p><p class="label" data-i18n="statCert">SERTIFIKAT · CLAUDE ACADEMY ↗</p></a>
         <div class="stat-card reveal"><p class="value">5</p><p class="label" data-i18n="statLive">JONLI LOYIHA</p></div>
         <div class="stat-card reveal"><p class="value" data-i18n="statCity">Toshkent</p><p class="label" data-i18n="statCountry">OʻZBEKISTON</p></div>
       </div>
@@ -798,11 +801,14 @@
       btnContact: "Bogʻlanish",
       aboutEyebrow: "Men haqimda",
       aboutHeading: "Kim man?",
-      aboutText: "Full-stack dasturchi (Node.js / React / TypeScript). Tijorat loyihalarini ishlab chiqish, maʼlumotlar bazasini loyihalash va backend xizmatlarini optimallashtirish boʻyicha tajribaga egaman. Najot Taʼlim markazida 1 yildan buyon talabalarga Full Stack dasturlashni oʻrgataman va shu bilan birga bir nechta startaplar uchun backend qismini ishlab chiqishda ishtirok etganman. Boshqa odamlarning kodini tez tushunaman, jamoada ishlay olaman va texnik darajamni doimiy oshirib boraman.",
+      aboutText: "Full-stack dasturchi (Node.js / React / TypeScript). Tijorat loyihalarini ishlab chiqish, maʼlumotlar bazasini loyihalash va backend xizmatlarini optimallashtirish boʻyicha tajribaga egaman. Najot Taʼlim markazida 1 yildan buyon talabalarga Full Stack dasturlashni oʻrgataman va shu bilan birga bir nechta startaplar uchun backend qismini ishlab chiqishda ishtirok etganman. Shuningdek, YTT kompaniyasida va frilans loyihalarda 8 oy dasturchi va Project Manager sifatida ishlaganman hamda Claude Academy’ning Claude Code 101 sertifikatiga egaman. Boshqa odamlarning kodini tez tushunaman, jamoada ishlay olaman va texnik darajamni doimiy oshirib boraman.",
       statMentor: "MENTOR",
       stat5mo: "1 yil+",
       statCommercial: "TIJORAT TAJRIBA",
       statLive: "JONLI LOYIHA",
+      stat8mo: "8 oy",
+      statDev: "DASTURCHI · YTT / FRILANS",
+      statCert: "SERTIFIKAT · CLAUDE ACADEMY ↗",
       statCity: "Toshkent",
       statCountry: "OʻZBEKISTON",
       statCityFull: "Toshkent, Oʻzbekiston",
@@ -887,11 +893,14 @@
       btnContact: "Связаться",
       aboutEyebrow: "Обо мне",
       aboutHeading: "Кто я?",
-      aboutText: "Full-stack разработчик (Node.js / React / TypeScript). Имею опыт коммерческой разработки, проектирования баз данных и оптимизации backend-сервисов. Уже год преподаю Full Stack разработку студентам в учебном центре Najot Taʼlim, а также участвовал в разработке backend-части для нескольких стартапов. Быстро разбираюсь в чужом коде, умею работать в команде и постоянно повышаю свой технический уровень.",
+      aboutText: "Full-stack разработчик (Node.js / React / TypeScript). Имею опыт коммерческой разработки, проектирования баз данных и оптимизации backend-сервисов. Уже год преподаю Full Stack разработку студентам в учебном центре Najot Taʼlim, а также участвовал в разработке backend-части для нескольких стартапов. Кроме того, 8 месяцев работал разработчиком и Project Manager в компании YTT и на фриланс-проектах, а также имею сертификат Claude Code 101 от Claude Academy. Быстро разбираюсь в чужом коде, умею работать в команде и постоянно повышаю свой технический уровень.",
       statMentor: "МЕНТОР",
       stat5mo: "1 год+",
       statCommercial: "КОММЕРЧ. ОПЫТ",
       statLive: "ЖИВЫХ ПРОЕКТА",
+      stat8mo: "8 мес.",
+      statDev: "РАЗРАБОТЧИК · YTT / ФРИЛАНС",
+      statCert: "СЕРТИФИКАТ · CLAUDE ACADEMY ↗",
       statCity: "Ташкент",
       statCountry: "УЗБЕКИСТАН",
       statCityFull: "Ташкент, Узбекистан",
@@ -976,11 +985,14 @@
       btnContact: "Contact",
       aboutEyebrow: "About me",
       aboutHeading: "Who am I?",
-      aboutText: "Full-stack developer (Node.js / React / TypeScript) with experience in commercial development, database design, and backend service optimization. For the past year I've been teaching Full Stack development to students at the Najot Taʼlim center, and have also contributed to backend development for several startups. I pick up unfamiliar code quickly, work well in a team, and keep sharpening my technical skills.",
+      aboutText: "Full-stack developer (Node.js / React / TypeScript) with experience in commercial development, database design, and backend service optimization. For the past year I've been teaching Full Stack development to students at the Najot Taʼlim center, and have also contributed to backend development for several startups. I also spent 8 months working as a developer and project manager at YTT and on freelance projects, and I hold the Claude Code 101 certificate from Claude Academy. I pick up unfamiliar code quickly, work well in a team, and keep sharpening my technical skills.",
       statMentor: "MENTOR",
       stat5mo: "1 yr+",
       statCommercial: "COMMERCIAL EXP.",
       statLive: "LIVE PROJECTS",
+      stat8mo: "8 mo",
+      statDev: "DEVELOPER · YTT / FREELANCE",
+      statCert: "CERTIFICATE · CLAUDE ACADEMY ↗",
       statCity: "Tashkent",
       statCountry: "UZBEKISTAN",
       statCityFull: "Tashkent, Uzbekistan",
