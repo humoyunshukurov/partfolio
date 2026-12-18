@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Shukurov Humoyun — fullstack dasturchi (Node.js, React, TypeScript). Portfolio va amaliyotda sinalgan loyihalar.">
-<meta name="theme-color" content="#f2ecd9">
+<meta name="theme-color" content="#08090b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Humoyun Shukurov">
 <meta property="og:url" content="https://partfolio-black.vercel.app/">
@@ -18,59 +18,62 @@
 <meta name="twitter:title" content="Humoyun Shukurov — Fullstack dasturchi">
 <meta name="twitter:description" content="Node.js, React va TypeScript asosida ishonchli, zamonaviy va kengaytiriladigan veb-ilovalar yarataman.">
 <meta name="twitter:image" content="https://partfolio-black.vercel.app/og-image.jpg">
-<title>Humoyun Shukurov</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23d6432f'/%3E%3Ctext x='50' y='69' font-family='monospace' font-size='52' font-weight='700' fill='%23f7f1de' text-anchor='middle'%3Ehs%3C/text%3E%3C/svg%3E">
+<title>Humoyun Shukurov — Fullstack dasturchi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2308090b'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23f3f6f9' stroke-width='11'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&display=swap">
+<link rel="modulepreload" href="https://unpkg.com/@splinetool/viewer@1.10.99/build/spline-viewer.js" media="(min-width: 1024px) and (prefers-reduced-motion: no-preference)">
+<link rel="preload" href="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" as="fetch" crossorigin media="(min-width: 1024px) and (prefers-reduced-motion: no-preference)">
+<script>
+  (function(){
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('hs-site-theme'); } catch (e) {}
+    if (saved === 'light') root.setAttribute('data-theme', 'light');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('anim');
+  })();
+</script>
 
 <style>
   :root{
-    --paper: oklch(0.951 0.017 85.2);
-    --paper-foreground: oklch(0.196 0.011 62);
-    --ink: oklch(0.196 0.011 62);
-    --ink-foreground: oklch(0.951 0.017 85.2);
-    --line: oklch(0.196 0.011 62);
-    --crimson: oklch(0.583 0.216 21.9);
-    --crimson-foreground: oklch(0.966 0.014 85.2);
-    --gold: oklch(0.796 0.144 76.4);
-    --gold-foreground: oklch(0.196 0.011 62);
-    --cyan: oklch(0.694 0.107 199.1);
-    --cyan-foreground: oklch(0.196 0.011 62);
-    --plum: oklch(0.376 0.126 315.6);
-    --plum-foreground: oklch(0.966 0.014 85.2);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper: oklch(0.183 0.008 62);
-      --paper-foreground: oklch(0.941 0.014 85.2);
-      --ink: oklch(0.126 0.006 62);
-      --ink-foreground: oklch(0.941 0.014 85.2);
-      --line: oklch(0.372 0.01 62);
-      --crimson: oklch(0.63 0.203 21.9);
-      --crimson-foreground: oklch(0.98 0.01 85.2);
-      --gold: oklch(0.812 0.14 76.4);
-      --gold-foreground: oklch(0.14 0.008 62);
-      --cyan: oklch(0.73 0.104 199.1);
-      --cyan-foreground: oklch(0.14 0.008 62);
-      --plum: oklch(0.44 0.132 315.6);
-      --plum-foreground: oklch(0.98 0.01 85.2);
-    }
+    --black: #08090b;
+    --white: #f3f6f9;
+    --lamp: #f3f6f9;
+    --g: max(clamp(18px, 4vw, 96px), calc((100vw - 1900px) / 2));
+    --u: min(calc((100vw - 2 * var(--g)) / 595), calc((100svh - 380px) / 105));
+    --ru: var(--u);
+    --rt: 82px;
+    --hh: min(100svh, calc(var(--rt) + 337 * var(--ru)));
+    --ap: 120px;
+    --strip: clamp(54px, 4.2vw, 84px);
+    --ease: cubic-bezier(.16,1,.3,1);
   }
   :root[data-theme="dark"]{
-    --paper: oklch(0.183 0.008 62);
-    --paper-foreground: oklch(0.941 0.014 85.2);
-    --ink: oklch(0.126 0.006 62);
-    --ink-foreground: oklch(0.941 0.014 85.2);
-    --line: oklch(0.372 0.01 62);
-    --crimson: oklch(0.63 0.203 21.9);
-    --crimson-foreground: oklch(0.98 0.01 85.2);
-    --gold: oklch(0.812 0.14 76.4);
-    --gold-foreground: oklch(0.14 0.008 62);
-    --cyan: oklch(0.73 0.104 199.1);
-    --cyan-foreground: oklch(0.14 0.008 62);
-    --plum: oklch(0.44 0.132 315.6);
-    --plum-foreground: oklch(0.98 0.01 85.2);
+    --page: #08090b;
+    --fg: #f1f4f7;
+    --mut: #9aa2ac;
+    --off: #30353b;
+    --band: #14171b;
+    --slide: #08090b;
+    --slide-alt: #14171b;
+    --room: #08090b;
+    --room-fg: #f1f4f7;
+    --room-mut: #b4bcc5;
+    --wall: radial-gradient(ellipse 46% 78% at 50% 34%, #4a5159 0%, #2c3136 30%, #15181b 62%, #08090b 100%);
+  }
+  :root[data-theme="light"]{
+    --page: #e6e9ec;
+    --fg: #0b0c0e;
+    --mut: #4a5058;
+    --off: #b9bfc6;
+    --band: #0b0c0e;
+    --slide: #e6e9ec;
+    --slide-alt: #d6dadf;
+    --room: #8b9299;
+    --room-fg: #0b0c0e;
+    --room-mut: #15171a;
+    --lamp: #ffffff;
+    --wall: radial-gradient(ellipse 60% 90% at 50% 34%, #a9b0b8 0%, #989fa7 45%, #8b9299 100%);
   }
 
   *{ box-sizing: border-box; }
@@ -81,999 +84,607 @@
   }
   body{
     margin: 0;
-    background: var(--paper);
-    color: var(--paper-foreground);
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    overflow-x: clip;
+    background: var(--page);
+    color: var(--fg);
+    font-family: "Onest", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    transition: background-color .4s ease, color .4s ease;
   }
   img{ max-width: 100%; display: block; }
   a{ color: inherit; }
-  ::selection{ background: var(--crimson); color: var(--crimson-foreground); }
-  :focus-visible{ outline: 2px solid var(--crimson); outline-offset: 3px; }
+  h1, h2, h3, h4, p, dl, dd, figure{ margin: 0; }
+  ::selection{ background: var(--fg); color: var(--page); }
+  :focus-visible{ outline: 2px solid currentColor; outline-offset: 4px; }
+  [hidden]{ display: none !important; }
+  .sr{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .mono{ font-family: "Space Mono", ui-monospace, monospace; }
-  .display{ font-family: "Anton", system-ui, sans-serif; font-weight: 400; text-transform: uppercase; }
-  .wrap{ max-width: 1200px; margin: 0 auto; padding-left: clamp(20px, 4vw, 48px); padding-right: clamp(20px, 4vw, 48px); }
+  .wrap{ padding-left: var(--g); padding-right: var(--g); }
+  .big{ overflow: clip; overflow-clip-margin: .08em; margin-left: -.07em; padding-bottom: .12em; font-weight: 500; font-size: clamp(3.4rem, 12.4vw, 15rem); line-height: .96; letter-spacing: -.06em; }
+  .big span{ display: block; }
+  section{ scroll-margin-top: 0; }
 
-  .eyebrow{
-    font-family: "Space Mono", monospace;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .3em;
-    text-transform: uppercase;
-    margin: 0 0 8px;
-  }
-
-  /* ---------- Reveal-on-scroll ---------- */
-  /* .reveal alone does nothing - JS only adds .reveal-pending (making an
-     element invisible) once it's confirmed IntersectionObserver exists and
-     it will also flip in .reveal-visible later, so content can never end
-     up permanently invisible if JS fails to run. */
-  .reveal.reveal-pending{
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity .6s ease, transform .6s ease;
-  }
-  .reveal.reveal-visible{ opacity: 1; transform: none; }
-  @keyframes poster-in{ from{ opacity: 0; transform: translateY(18px); } to{ opacity: 1; transform: none; } }
-  .poster-in{ animation: poster-in .6s cubic-bezier(.22,1,.36,1) both; }
+  ::view-transition-old(root), ::view-transition-new(root){ animation: none; mix-blend-mode: normal; }
 
   /* ---------- Nav ---------- */
   .topnav{
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0 0 auto;
     z-index: 50;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    border-bottom: 2px solid var(--line);
-    background: color-mix(in oklab, var(--paper) 90%, transparent);
-    backdrop-filter: blur(10px);
-    padding: 18px clamp(20px, 4vw, 48px);
-    font-family: "Space Mono", monospace;
-    font-size: .72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .18em;
+    height: 72px;
+    padding: 0 var(--g);
+    color: var(--room-fg);
+    font-size: 1rem;
+    transition: transform .5s var(--ease), background-color .3s ease, color .3s ease;
   }
-  .brand{ color: var(--crimson); text-decoration: none; flex-shrink: 0; }
-  .nav-links{ display: none; gap: 26px; color: color-mix(in oklab, var(--paper-foreground) 70%, transparent); }
-  .nav-links a{ text-decoration: none; transition: color .25s ease; white-space: nowrap; }
-  .nav-links a:hover{ color: var(--crimson); }
-  @media (min-width: 920px){ .nav-links{ display: flex; } }
-  .nav-controls{ display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-
-  .lang-switch{
-    position: relative;
-    display: inline-flex;
-    gap: 2px;
-    background: color-mix(in oklab, var(--paper-foreground) 6%, transparent);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 3px;
-  }
-  .lang-indicator{
-    position: absolute;
-    top: 3px; bottom: 3px; left: 3px;
-    width: 28px;
-    border-radius: 999px;
-    background: var(--crimson);
-    transition: transform .3s cubic-bezier(.16,1,.3,1);
-    z-index: 0;
-  }
-  .lang-btn{
-    position: relative;
-    z-index: 1;
-    width: 28px;
-    height: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: none;
-    padding: 0;
-    cursor: pointer;
-    font-family: "Space Mono", monospace;
-    font-size: .62rem;
-    font-weight: 700;
-    color: inherit;
-    opacity: .6;
-    transition: opacity .2s ease, color .2s ease;
-  }
-  .lang-btn.active{ opacity: 1; color: var(--crimson-foreground); }
-
-  .theme-toggle{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 2px solid color-mix(in oklab, var(--paper-foreground) 25%, transparent);
-    border-radius: 999px;
-    background: none;
-    color: inherit;
-    padding: 6px 12px;
-    cursor: pointer;
-    font-family: "Space Mono", monospace;
-    font-size: .66rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .15em;
-    transition: border-color .25s ease;
-  }
-  .theme-toggle:hover{ border-color: var(--crimson); }
-  .theme-toggle svg{ width: 13px; height: 13px; }
-  .theme-toggle .icon-sun{ color: var(--gold); display: none; }
-  .theme-toggle .icon-moon{ color: var(--crimson); display: inline; }
-  .theme-toggle.is-dark .icon-sun{ display: inline; }
-  .theme-toggle.is-dark .icon-moon{ display: none; }
-  .theme-toggle-label{ display: none; }
-  @media (min-width: 560px){ .theme-toggle-label{ display: inline; } }
-
-  .nav-cta{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border-radius: 999px;
-    background: var(--crimson);
-    color: var(--crimson-foreground);
-    padding: 9px 16px;
-    text-decoration: none;
-    font-family: "Space Mono", monospace;
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    transition: transform .25s ease;
-  }
-  .nav-cta:hover{ transform: translateY(-1px); }
-
+  .topnav.scrolled{ background: var(--black); color: var(--white); }
+  .topnav:not(.scrolled) .nav-cta{ visibility: hidden; }
+  .topnav.away{ transform: translateY(-100%); }
+  .topnav:has(:focus-visible){ transform: none; }
+  .topnav a{ text-decoration: none; }
+  .brand{ font-weight: 600; letter-spacing: -.01em; flex-shrink: 0; }
+  .nav-links{ display: none; gap: 30px; }
+  @media (min-width: 1120px){ .nav-links{ display: flex; } }
+  .nav-links a, .nav-cta{ position: relative; white-space: nowrap; }
+  .nav-links a::after, .nav-cta::after{ content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+  .nav-links a:hover::after, .nav-cta:hover::after{ transform: scaleX(1); transform-origin: left; }
+  .nav-controls{ display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); flex-shrink: 0; }
+  .lang-switch{ display: flex; gap: 2px; }
+  .lang-btn, .theme-toggle{ border: 0; background: none; padding: 8px 6px; color: inherit; font: inherit; font-size: .94rem; cursor: pointer; }
+  .lang-btn{ opacity: .7; transition: opacity .2s ease; }
+  .lang-btn:hover{ opacity: 1; }
+  .lang-btn.active{ opacity: 1; font-weight: 600; }
+  .theme-toggle svg{ display: block; width: 20px; height: 20px; transition: transform .7s var(--ease); }
+  .theme-toggle.is-dark svg{ transform: rotate(180deg); }
+  @media (max-width: 480px){ .nav-cta{ display: none; } }
   @media print{ .topnav{ display: none; } }
 
   /* ---------- Hero ---------- */
-  .hero{
-    position: relative;
-    overflow: hidden;
-    border-bottom: 2px solid var(--line);
-    background: var(--ink);
-    color: var(--ink-foreground);
-  }
-  .hero-scanlines{
-    position: absolute; inset: 0;
+  .room{ position: relative; background: var(--room); color: var(--room-fg); }
+  .hero{ position: relative; height: var(--hh); overflow: clip; }
+  .wall{ position: absolute; inset: 0 -4%; background: var(--wall); }
+  .hum, .yun, .ring{ display: block; overflow: visible; fill: none; stroke: var(--lamp); stroke-width: 17; }
+  .hum, .yun{ position: absolute; z-index: 1; top: calc(var(--rt) + 13.5 * var(--u)); width: calc(225 * var(--u)); }
+  .hum{ right: calc(50% + 72.5 * var(--u)); }
+  .yun{ left: calc(50% + 72.5 * var(--u)); }
+  .orbit{
+    position: absolute;
+    z-index: 2;
+    top: var(--rt);
+    left: 50%;
+    width: calc(127 * var(--ru));
+    height: calc(var(--hh) - var(--rt) + var(--ap) + 127 * var(--ru));
+    margin-left: calc(-63.5 * var(--ru));
     pointer-events: none;
-    opacity: .25;
-    background-image: repeating-linear-gradient(0deg, color-mix(in oklab, black 55%, transparent) 0 2px, transparent 2px 4px);
   }
-  .hero-glow{ position: absolute; border-radius: 50%; pointer-events: none; filter: blur(60px); }
-  .hero-glow.cyan{ top: -60px; right: -40px; width: 280px; height: 280px; background: color-mix(in oklab, var(--cyan) 20%, transparent); }
-  .hero-glow.crimson{ bottom: -80px; left: -60px; width: 320px; height: 320px; background: color-mix(in oklab, var(--crimson) 20%, transparent); }
-  .hero-inner{ position: relative; padding: clamp(48px, 8vw, 96px) clamp(20px, 4vw, 48px) 0; }
-  .hero-robot{ display: none; }
+  .ring{ position: sticky; top: var(--rt); width: 100%; transform: rotate(-90deg); }
+  .robot{
+    position: absolute;
+    z-index: 3;
+    left: 0; right: 0;
+    top: calc(var(--rt) - 22.75 * var(--ru));
+    height: calc(375 * var(--ru));
+    pointer-events: none;
+  }
+  .robot img{ position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+  .robot spline-viewer{ display: none; }
   @media (min-width: 1024px){
-    .hero-robot{ display: block; position: absolute; top: 0; right: 0; bottom: 56px; width: 48%; z-index: 1; background: url(/robot.webp) center bottom / auto 88% no-repeat; }
-    .hero-robot.ready{ background: none; }
-    .hero-robot spline-viewer{ width: 100%; height: 100%; display: block; }
+    .anim .robot{ left: 50%; right: auto; width: calc(500 * var(--ru)); margin-left: calc(-250 * var(--ru)); }
+    .anim .robot.set{ width: calc(345 * var(--ru)); margin-left: calc(-172.5 * var(--ru)); }
+    .anim .robot img{ opacity: 0; transition: opacity .8s ease; }
+    .anim .robot.still img{ opacity: 1; }
+    .anim .robot spline-viewer{ display: block; width: 100%; height: 100%; opacity: 0; }
+    .anim .robot.live spline-viewer{ opacity: 1; }
+    .anim .robot.live img{ display: none; }
   }
-  .hero-badge-row{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .2em; margin-bottom: 32px; }
-  .hero-available{ display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--gold-foreground); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
-  .hero-available-dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--gold-foreground); }
-  .hero-stack-line{ color: color-mix(in oklab, var(--ink-foreground) 55%, transparent); }
-  .hero-name{
-    margin: 0;
-    font-family: "Anton", system-ui, sans-serif;
-    font-weight: 400;
-    text-transform: uppercase;
-    font-size: clamp(2.8rem, 12vw, 9.5rem);
-    line-height: .84;
-  }
-  .hero-name .last{ display: block; color: var(--crimson); transform: translateX(.05em); }
-  .hero-role{ margin: 24px 0 0; font-family: "Space Mono", monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: .3em; color: var(--gold); }
-  .hero-tagline{ margin: 22px 0 0; max-width: 34rem; font-size: clamp(1.02rem, 2vw, 1.2rem); color: color-mix(in oklab, var(--ink-foreground) 82%, transparent); }
-  .hero-meta{ margin: 16px 0 0; font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .22em; color: color-mix(in oklab, var(--ink-foreground) 50%, transparent); }
-  .hero-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 38px; }
-  .btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border-radius: 999px;
-    padding: 13px 26px;
-    font-family: "Space Mono", monospace;
-    font-size: .82rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    text-decoration: none;
-    border: 2px solid transparent;
-    transition: transform .25s ease, border-color .25s ease, color .25s ease;
-  }
-  .btn svg{ width: 16px; height: 16px; }
-  .btn-primary{ background: var(--crimson); color: var(--crimson-foreground); }
-  .btn-primary:hover{ transform: translateY(-2px); }
-  .btn-outline{ border-color: color-mix(in oklab, var(--ink-foreground) 40%, transparent); color: inherit; }
-  .btn-outline:hover{ border-color: var(--gold); color: var(--gold); }
-  .hero-socials{ display: flex; gap: 18px; font-family: "Space Mono", monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
-  .hero-socials a{ text-decoration: none; opacity: .75; transition: opacity .25s ease, color .25s ease; }
-  .hero-socials a:hover{ opacity: 1; color: var(--cyan); }
 
-  .marquee-strip{ position: relative; overflow: hidden; border-top: 2px solid color-mix(in oklab, var(--gold) 40%, transparent); background: var(--gold); color: var(--gold-foreground); padding: 8px 0; margin-top: 44px; }
-  .marquee-track{ display: flex; width: max-content; white-space: nowrap; font-family: "Anton", system-ui, sans-serif; text-transform: uppercase; font-size: 1.05rem; letter-spacing: .02em; animation: marquee 26s linear infinite; }
-  .marquee-track span{ padding-right: 4rem; }
-  @keyframes marquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+  .anim .room:not(.on) :is(.hum, .yun, .ring, .wall, .robot, .rise){ visibility: hidden; }
 
-  section{ padding: clamp(56px, 9vw, 96px) 0; }
-  h2.display{ margin: 6px 0 0; font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: .92; }
-  .section-sub{ margin: 14px 0 0; max-width: 34rem; color: color-mix(in oklab, var(--paper-foreground) 65%, transparent); }
+  .hero-text, .hero-side{ position: absolute; z-index: 4; bottom: calc(var(--strip) + clamp(24px, 4.6svh, 48px)); }
+  .hero-text{ left: var(--g); width: min(27vw, 30rem); }
+  .hero-side{ right: var(--g); display: grid; gap: 10px; text-align: center; }
+  .hero-role{ font-weight: 500; font-size: clamp(2.2rem, 3.5vw, 4.4rem); line-height: .98; letter-spacing: -.045em; }
+  .btn{ display: inline-block; border-radius: 99px; padding: 19px 34px; background: var(--room-fg); color: var(--room); font-weight: 600; text-decoration: none; transition: border-radius .5s var(--ease); }
+  .btn:hover{ border-radius: 10px; }
+  [data-theme="light"] .btn{ color: var(--white); }
+  .btn.btn-line{ background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .line-link{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-thickness .2s ease; }
+  .line-link:hover{ text-decoration-thickness: 3px; }
+
+  .strip{ position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; align-items: center; height: var(--strip); overflow: clip; background: var(--band); color: var(--white); }
+  .strip-track{ display: flex; width: max-content; white-space: nowrap; font-weight: 500; font-size: clamp(1.25rem, 1.75vw, 2.1rem); letter-spacing: -.03em; }
+  .strip-track span{ display: flex; flex: none; animation: strip 46s linear infinite; }
+  .strip-track b{ display: flex; align-items: center; font-weight: inherit; }
+  .strip-track b::after{ content: ""; width: .5em; height: .5em; margin: .1em .85em 0; border: .13em solid currentColor; border-radius: 50%; opacity: .45; }
+  @keyframes strip{ to{ transform: translateX(-100%); } }
 
   /* ---------- About ---------- */
-  .section-about{ border-bottom: 2px solid var(--line); }
-  .about-grid{ display: grid; gap: 40px; grid-template-columns: 1fr; }
-  @media (min-width: 860px){ .about-grid{ grid-template-columns: 2fr 3fr; } }
-  .about-avatar{ width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: center 22%; border: 3px solid var(--crimson); margin-bottom: 18px; }
-  .about-text{ max-width: 46rem; font-size: 1.08rem; line-height: 1.7; color: color-mix(in oklab, var(--paper-foreground) 82%, transparent); }
-  .about-text b{ color: var(--paper-foreground); font-weight: 600; }
-  .stats-grid{ margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  @media (min-width: 640px){ .stats-grid{ grid-template-columns: repeat(3, 1fr); } }
-  .stat-card{ border: 2px solid var(--line); border-radius: 14px; padding: 18px; transition: border-color .25s ease; }
-  .stat-card:hover{ border-color: var(--crimson); }
-  a.stat-card{ display: block; color: inherit; text-decoration: none; }
-  .stat-card .value{ font-family: "Anton", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--crimson); }
-  .stat-card .label{ margin-top: 4px; font-family: "Space Mono", monospace; font-size: .66rem; text-transform: uppercase; letter-spacing: .16em; color: color-mix(in oklab, var(--paper-foreground) 55%, transparent); }
+  .about{ position: relative; scroll-margin-top: calc(var(--rt) - var(--ap) - 2px); display: grid; grid-template-columns: 1fr calc(127 * var(--ru)) 1fr; column-gap: clamp(30px, 4.6vw, 96px); padding-top: var(--ap); padding-bottom: clamp(90px, 11vw, 190px); }
+  .about-text{ margin-top: 1.5em; max-width: 36rem; font-size: clamp(1.03rem, 1.12vw, 1.3rem); line-height: 1.6; color: var(--room-mut); }
+  .face{ position: relative; width: calc(83 * var(--ru)); height: calc(83 * var(--ru)); margin: calc(22 * var(--ru)); }
+  .face img{ width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .9s ease; }
+  .anim .face:not(.lit) img{ filter: grayscale(1) brightness(.28); }
+  .facts{ display: grid; gap: clamp(18px, 2vw, 30px); align-content: start; padding-top: .5em; }
+  .facts > *{ display: block; text-decoration: none; }
+  .facts dt{ font-size: 1.03rem; color: var(--room-mut); }
+  .facts dd{ font-weight: 500; font-size: clamp(1.5rem, 2.1vw, 2.5rem); line-height: 1.12; letter-spacing: -.03em; }
 
   /* ---------- Projects ---------- */
-  .section-projects{ background: var(--paper); }
-  .projects-head{ display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
-  .filter-row{ display: flex; flex-wrap: wrap; gap: 8px; font-family: "Space Mono", monospace; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
-  .filter-btn{ border-radius: 999px; padding: 8px 16px; border: 2px solid color-mix(in oklab, var(--paper-foreground) 18%, transparent); background: none; color: inherit; cursor: pointer; transition: all .25s ease; }
-  .filter-btn:hover{ border-color: color-mix(in oklab, var(--paper-foreground) 45%, transparent); }
-  .filter-btn.active{ background: var(--ink); color: var(--ink-foreground); border-color: var(--ink); }
-  .project-grid{ display: grid; gap: 22px; grid-template-columns: 1fr; }
-  @media (min-width: 800px){ .project-grid{ grid-template-columns: 1fr 1fr; } }
-  .project-card{ overflow: hidden; border-radius: 18px; border: 2px solid var(--line); text-decoration: none; color: inherit; transition: transform .5s cubic-bezier(.22,1,.36,1); }
-  .project-card:hover{ transform: translateY(-6px); }
-  .project-thumb{ position: relative; aspect-ratio: 16/10; overflow: hidden; }
-  .project-thumb img{ width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
-  .project-card:hover .project-thumb img{ transform: scale(1.06); }
-  .project-body{ padding: 22px 24px 26px; }
-  .project-meta{ display: flex; align-items: center; justify-content: space-between; font-family: "Space Mono", monospace; font-size: .66rem; text-transform: uppercase; letter-spacing: .18em; opacity: .75; }
-  .project-meta .cat{ color: var(--crimson); opacity: 1; }
-  .project-title{ margin: 8px 0 0; font-family: "Anton", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2rem); }
-  .project-title .sub{ margin-left: 8px; font-family: "Space Grotesk", sans-serif; text-transform: none; font-size: .95rem; font-weight: 400; opacity: .75; }
-  .project-desc{ margin: 8px 0 0; font-size: .92rem; line-height: 1.55; opacity: .8; }
-  .project-foot{ margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .project-stack{ font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; opacity: .85; }
-  .project-links{ display: flex; gap: 16px; }
-  .project-links a{ display: inline-flex; align-items: center; gap: 5px; font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; text-decoration: none; opacity: .75; transition: opacity .25s ease; }
-  .project-links a:hover{ opacity: 1; }
-  .project-links svg{ width: 12px; height: 12px; }
-  .surface-ink{ background: var(--ink); color: var(--ink-foreground); }
-  .surface-gold{ background: var(--gold); color: var(--gold-foreground); }
-  .surface-cyan{ background: var(--cyan); color: var(--cyan-foreground); }
-  .surface-plum{ background: var(--plum); color: var(--plum-foreground); }
+  .projects-head{ padding-top: clamp(90px, 11vw, 190px); padding-bottom: clamp(40px, 5vw, 80px); }
+  .project-card{ display: block; overflow: clip; background: var(--slide); color: inherit; text-decoration: none; }
+  .project-card:nth-child(odd){ background: var(--slide-alt); }
+  .project-in{ display: grid; gap: 28px; padding: 40px var(--g) 56px; }
+  .project-thumb{ position: relative; aspect-ratio: 16/10; }
+  .project-thumb img{ width: 100%; height: 100%; object-fit: cover; border-radius: 6px; filter: grayscale(1) contrast(1.05); transition: filter .6s ease; }
+  @media (hover: hover){ .project-thumb:hover img{ filter: none; } }
+  .project-body{ display: flex; flex-direction: column; }
+  .project-title{ margin-left: -.06em; font-weight: 500; font-size: clamp(2.6rem, 5.2vw, 6.6rem); line-height: .94; letter-spacing: -.05em; }
+  .project-kind{ margin-top: 1em; color: var(--mut); }
+  .project-desc{ max-width: 34rem; margin-top: 1.4em; font-size: clamp(1.03rem, 1.08vw, 1.25rem); }
+  .project-foot{ margin-top: auto; padding-top: 28px; }
+  .project-work{ max-width: 34rem; font-weight: 500; font-size: clamp(1.15rem, 1.35vw, 1.6rem); line-height: 1.3; letter-spacing: -.02em; }
+  .project-work b{ font-weight: inherit; }
+  .project-work span{ display: block; margin-bottom: .35em; color: var(--mut); font-weight: 400; font-size: 1.125rem; letter-spacing: 0; }
+  .project-stack{ margin-top: .9em; color: var(--mut); }
+  .project-links{ display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 14px; color: var(--mut); }
+  .project-links strong{ color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .project-card:hover .project-links strong{ text-decoration-thickness: 5px; }
+  .peek{ position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; }
+  .peek span{ position: absolute; display: grid; place-items: center; width: 136px; height: 136px; margin: -68px; border: 13px solid #f3f6f9; border-radius: 50%; background: #08090b; color: #f3f6f9; font-size: .98rem; font-weight: 600; line-height: 1.15; text-align: center; transform: scale(0); transition: transform .5s var(--ease); }
+  .peek.on span{ transform: none; }
+  @media (min-width: 960px){
+    .project-in{ grid-template-columns: minmax(0, 1fr) min(57vw, 1024px); gap: 5vw; align-content: center; padding-top: 84px; padding-bottom: 84px; }
+    .project-thumb{ order: 2; align-self: start; }
+  }
+  @media (min-width: 960px) and (min-height: 680px){
+    .project-card{ position: sticky; top: 0; height: 100svh; }
+    .project-in{ height: 100%; }
+  }
 
   /* ---------- Skills ---------- */
-  .section-skills{ background: var(--ink); color: var(--ink-foreground); border-top: 2px solid var(--line); }
-  .section-skills .eyebrow{ color: var(--cyan); }
-  .skills-groups{ margin-top: 40px; display: grid; gap: 16px; grid-template-columns: 1fr; }
-  @media (min-width: 700px){ .skills-groups{ grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1040px){ .skills-groups{ grid-template-columns: 1fr 1fr 1fr; } }
-  .skill-group{ border-radius: 14px; border: 2px solid color-mix(in oklab, var(--ink-foreground) 15%, transparent); padding: 20px; transition: border-color .25s ease; }
-  .skill-group:hover{ border-color: var(--crimson); }
-  .skill-group h4{ margin: 0; font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .2em; }
-  .skill-group.acc-gold h4{ color: var(--gold); }
-  .skill-group.acc-cyan h4{ color: var(--cyan); }
-  .skill-group.acc-crimson h4{ color: color-mix(in oklab, var(--crimson) 70%, var(--ink-foreground)); }
-  .skill-group .tags{ margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .skill-group .tag{ border-radius: 999px; border: 1px solid color-mix(in oklab, var(--ink-foreground) 22%, transparent); padding: 5px 12px; font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
-
-  /* ---------- Traits ---------- */
-  .section-traits{ background: var(--paper); }
-  .traits-grid{ margin-top: 40px; display: grid; gap: 30px; grid-template-columns: 1fr; }
-  @media (min-width: 640px){ .traits-grid{ grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 980px){ .traits-grid{ grid-template-columns: 1fr 1fr 1fr; } }
-  .trait h3{ margin: 0; font-family: "Anton", system-ui, sans-serif; text-transform: uppercase; font-size: 1.5rem; }
-  .trait p{ margin: 6px 0 0; font-size: .9rem; color: color-mix(in oklab, var(--paper-foreground) 65%, transparent); }
-
-  /* ---------- Contact ---------- */
-  .section-contact{ border-top: 2px solid var(--line); background: var(--crimson); color: var(--crimson-foreground); }
-  .section-contact .eyebrow{ color: var(--gold); }
-  .contact-grid{ display: grid; gap: 48px; grid-template-columns: 1fr; align-items: start; }
-  @media (min-width: 860px){ .contact-grid{ grid-template-columns: 1fr 1fr; } }
-  .contact-sub{ margin: 20px 0 0; max-width: 26rem; color: color-mix(in oklab, var(--crimson-foreground) 82%, transparent); }
-  .contact-info{ margin-top: 28px; display: grid; gap: 8px; font-family: "Space Mono", monospace; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
-  .contact-info a{ text-decoration: none; color: var(--gold); }
-  .contact-info a:hover{ opacity: .85; }
-  .contact-info .loc{ opacity: .8; }
-
-  .contact-form{ display: grid; gap: 16px; }
-  .field label{ display: block; font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .18em; margin-bottom: 6px; opacity: .85; }
-  .field input, .field textarea{
-    width: 100%;
-    border-radius: 12px;
-    border: 2px solid color-mix(in oklab, var(--crimson-foreground) 30%, transparent);
-    background: color-mix(in oklab, var(--ink) 30%, transparent);
-    color: var(--crimson-foreground);
-    padding: 12px 14px;
-    font-family: inherit;
-    font-size: .92rem;
-    outline: none;
-    transition: border-color .25s ease;
-  }
-  .field input::placeholder, .field textarea::placeholder{ color: color-mix(in oklab, var(--crimson-foreground) 45%, transparent); }
-  .field input:focus, .field textarea:focus{ border-color: var(--gold); }
-  .field textarea{ resize: none; }
-  .field-error{ margin: 6px 0 0; font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
-  .contact-submit{
-    width: 100%;
-    justify-content: center;
-    border: none;
-    background: var(--ink);
-    color: var(--ink-foreground);
-    border-radius: 999px;
-    padding: 15px 20px;
-    font-family: "Space Mono", monospace;
-    font-size: .85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .16em;
-    cursor: pointer;
-    transition: opacity .25s ease;
-  }
-  .contact-submit:hover{ opacity: .9; }
-  .contact-submit:disabled{ opacity: .55; cursor: not-allowed; }
-  .contact-result{ border-radius: 18px; border: 2px solid color-mix(in oklab, var(--crimson-foreground) 35%, transparent); background: color-mix(in oklab, var(--ink) 22%, transparent); padding: 34px 28px; text-align: center; }
-  .contact-result .tag-line{ font-family: "Space Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .25em; color: var(--gold); }
-  .contact-result h3{ margin: 10px 0 0; font-family: "Anton", system-ui, sans-serif; text-transform: uppercase; font-size: 2rem; }
-  .contact-result p{ margin: 10px 0 0; font-size: .92rem; color: color-mix(in oklab, var(--crimson-foreground) 82%, transparent); }
-  .contact-result button{ margin-top: 20px; border: 2px solid color-mix(in oklab, var(--crimson-foreground) 35%, transparent); background: none; color: var(--crimson-foreground); border-radius: 999px; padding: 10px 22px; font-family: "Space Mono", monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; cursor: pointer; transition: border-color .25s ease, color .25s ease; }
-  .contact-result button:hover{ border-color: var(--gold); color: var(--gold); }
-  [hidden]{ display: none !important; }
+  .section-skills{ position: relative; background: var(--black); color: var(--white); padding: clamp(90px, 11vw, 190px) 0; --off: #30353b; }
+  .skills-groups{ display: grid; gap: clamp(34px, 4.4vw, 76px); margin-top: clamp(56px, 8vw, 140px); }
+  .skill-group{ display: grid; gap: 8px 32px; align-items: baseline; }
+  @media (min-width: 800px){ .skill-group{ grid-template-columns: 1fr 3fr; } }
+  .skill-group h4{ font-weight: 400; font-size: 1.125rem; color: #9aa2ac; }
+  .skill-group .tags{ display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.6vw, 50px); }
+  .skill-group .tag{ font-weight: 500; font-size: clamp(1.75rem, 4vw, 4.8rem); line-height: 1.16; letter-spacing: -.04em; transition: color .5s ease; transition-delay: calc(var(--n, 0) * 60ms); }
+  .anim .skill-group:not(.lit) .tag{ color: var(--off); }
+  .skill-group .tags:hover .tag{ color: #5b626b; transition: color .25s ease; }
+  .skill-group .tags .tag:hover{ color: var(--white); }
 
   /* ---------- Footer ---------- */
-  .site-footer{ background: var(--ink); color: color-mix(in oklab, var(--ink-foreground) 70%, transparent); }
-  .footer-credit{ text-align: center; font-family: "Anton", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.1rem, 3.4vw, 1.8rem); line-height: 1.25; color: color-mix(in oklab, var(--ink-foreground) 40%, transparent); }
-  .footer-credit .accent{ color: var(--crimson); }
-  .footer-strip{ margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-family: "Space Mono", monospace; font-size: .66rem; text-transform: uppercase; letter-spacing: .18em; color: color-mix(in oklab, var(--ink-foreground) 50%, transparent); }
-  .footer-links{ margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; font-family: "Space Mono", monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
-  .footer-links a{ text-decoration: none; opacity: .8; transition: opacity .25s ease, color .25s ease; }
-  .footer-links a:hover{ opacity: 1; color: var(--cyan); }
-  .footer-links .to-top{ display: inline-flex; align-items: center; gap: 5px; }
-  .footer-links .to-top svg{ width: 14px; height: 14px; }
-  .site-footer .wrap{ padding-top: 56px; padding-bottom: 40px; }
+  .site-footer{ background: var(--black); color: var(--white); padding: clamp(80px, 9vw, 150px) 0 34px; overflow: clip; --lamp: #f3f6f9; }
+  .footer-links{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; font-weight: 500; font-size: clamp(1.5rem, 2.5vw, 3rem); letter-spacing: -.035em; }
+  .footer-links a{ text-decoration: none; }
+  .footer-links a:hover{ text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .footer-mark{ position: relative; height: calc(127 * var(--fu)); margin-top: clamp(60px, 8vw, 140px); --fu: calc((100vw - 2 * var(--g)) / 595); }
+  .footer-mark .hum, .footer-mark .yun{ top: calc(13.5 * var(--fu)); width: calc(225 * var(--fu)); }
+  .footer-mark .hum{ right: calc(50% + 72.5 * var(--fu)); }
+  .footer-mark .yun{ left: calc(50% + 72.5 * var(--fu)); }
+  .to-top{ position: absolute; left: 50%; top: 0; width: calc(127 * var(--fu)); height: calc(127 * var(--fu)); margin-left: calc(-63.5 * var(--fu)); border-radius: 50%; }
+  .to-top .ring{ position: static; }
+  .to-top canvas{ position: absolute; inset: 0; margin: auto; width: 70%; aspect-ratio: 16/9; mix-blend-mode: screen; mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  .footer-note{ margin-top: clamp(40px, 5vw, 80px); font-size: 1rem; color: #9aa2ac; }
+
+  /* ---------- Kichik ekran ---------- */
+  @media (max-width: 1023.98px){
+    :root{ --u: calc((100vw - 2 * var(--g)) / 595); --hh: auto; --sh: calc(var(--rt) + 300 * var(--ru)); }
+    .hero{ padding-top: var(--sh); }
+    .wall{ bottom: auto; height: var(--sh); }
+    .orbit{ height: calc(127 * var(--ru)); }
+    .robot{ height: calc(var(--sh) - var(--rt) + 22.75 * var(--ru)); overflow: clip; }
+    .robot img{ height: calc(375 * var(--ru)); }
+    .hero-text, .hero-side{ position: relative; inset: auto; width: auto; max-width: 34rem; padding: 0 var(--g); }
+    .strip{ top: var(--sh); bottom: auto; }
+    .hero-text{ padding-top: calc(var(--strip) + 34px); }
+    .hero-side{ padding-top: 26px; padding-bottom: 20px; }
+    .about{ grid-template-columns: 1fr; row-gap: 44px; padding-top: 90px; scroll-margin-top: 0; }
+    .face{ order: -1; width: 200px; height: 200px; margin: 30px; }
+    .face::before{ content: ""; position: absolute; inset: -30px; border: 22px solid var(--lamp); border-radius: 50%; }
+  }
+  @media (max-width: 699.98px){
+    :root{ --u: calc((100vw - 2 * var(--g)) / 225); --ru: calc(1.12 * var(--u)); --rt: calc(74px + 108 * var(--u)); --sh: calc(var(--rt) + 127 * var(--ru) + 122 * var(--u)); }
+    .hum{ top: 74px; right: auto; left: var(--g); }
+    .yun{ z-index: 4; top: auto; bottom: auto; left: var(--g); top: calc(var(--rt) + 127 * var(--ru) + 10 * var(--u)); }
+  }
 </style>
 
 <nav class="topnav">
-  <a class="brand" href="#home">H.S — FULLSTACK</a>
+  <a class="brand" href="#home">Shukurov Humoyun</a>
   <div class="nav-links">
     <a href="#about" data-i18n="navAbout">Men haqimda</a>
     <a href="#projects" data-i18n="navProjects">Loyihalar</a>
     <a href="#skills" data-i18n="navSkills">Koʻnikmalar</a>
-    <a href="#traits" data-i18n="navTraits">Fazilatlar</a>
     <a href="#contact" data-i18n="navContact">Bogʻlanish</a>
   </div>
   <div class="nav-controls">
+    <a class="nav-cta" href="/rezyume.html" data-i18n="navResume">Rezyume</a>
     <div class="lang-switch" role="group" aria-label="Til / Язык / Language">
-      <span class="lang-indicator"></span>
       <button type="button" class="lang-btn" data-lang="uz">UZ</button>
       <button type="button" class="lang-btn" data-lang="ru">RU</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
     </div>
     <button type="button" id="theme-toggle" class="theme-toggle" data-i18n-aria-label="themeToggleLabel" aria-label="Ochiq/qorongʻi rejimni almashtirish" aria-pressed="false">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.7A8.6 8.6 0 1 1 9.3 3.6a7 7 0 0 0 11.1 11.1Z"/></svg>
-      <span class="theme-toggle-label" data-i18n="themeLabel">Dark</span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
     </button>
-    <a class="nav-cta" href="/rezyume.html" data-i18n="navResume">Rezyume ↗</a>
   </div>
 </nav>
 
-<header class="hero" id="home">
-  <div class="hero-scanlines" aria-hidden="true"></div>
-  <div class="hero-glow cyan" aria-hidden="true"></div>
-  <div class="hero-glow crimson" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="hero-badge-row">
-      <span class="hero-available"><span class="hero-available-dot"></span><span data-i18n="heroAvailable">Yangi loyihalar uchun ochiqman</span></span>
-      <span class="hero-stack-line">Node.js / React / TypeScript</span>
-    </div>
-    <h1 class="hero-name">
-      <span>Shukurov</span>
-      <span class="last">Humoyun</span>
-    </h1>
-    <p class="hero-role" data-i18n="heroRoleWord">FULLSTACK DASTURCHI</p>
-    <p class="hero-tagline" data-i18n="heroTagline">Node.js, React va TypeScript asosida ishonchli, zamonaviy va kengaytiriladigan veb-ilovalar yarataman.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/rezyume.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span data-i18n="btnResume">Rezyumeni koʻrish</span>
-      </a>
-      <a class="btn btn-outline" href="#contact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6.5 2.5"/><path d="M9.5 13 12 20l9-17-11.5 10Z"/></svg>
-        <span data-i18n="btnContact">Bogʻlanish</span>
-      </a>
-      <div class="hero-socials">
-        <a href="https://github.com/humoyunshukurov" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/humoyun-shukurov-3b12393b7/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://t.me/Humoyun_Mirzo07" target="_blank" rel="noopener">Telegram</a>
-      </div>
-    </div>
-    <p class="hero-meta" data-i18n="heroMeta">TOSHKENT, OʻZBEKISTON · NAJOT TAʼLIM MENTOR · 1 YIL TAJRIBA</p>
-  </div>
-  <div class="hero-robot" aria-hidden="true">
-    <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" loading-anim-type="none"></spline-viewer>
-  </div>
-  <div class="marquee-strip">
-    <div class="marquee-track">
-      <span>FULLSTACK · NODE.JS · REACT · TYPESCRIPT · NEXT.JS · TAILWIND · MAGI · THEWINNER · TAAM · BUILDFINDER · UNIM · </span>
-      <span>FULLSTACK · NODE.JS · REACT · TYPESCRIPT · NEXT.JS · TAILWIND · MAGI · THEWINNER · TAAM · BUILDFINDER · UNIM · </span>
-    </div>
-  </div>
-</header>
+<div class="room">
+  <div class="orbit" aria-hidden="true"><svg class="ring" viewBox="-63.5 -63.5 127 127"><circle r="55" pathLength="1"/></svg></div>
 
-<section id="about" class="section-about">
-  <div class="wrap about-grid">
-    <div>
-      <img class="about-avatar" src="/avatar.jpg" alt="Shukurov Humoyun" width="88" height="88">
-      <p class="eyebrow" style="color:var(--crimson)" data-i18n="aboutEyebrow">Men haqimda</p>
-      <h2 class="display" data-i18n="aboutHeading">Kim man?</h2>
+  <header class="hero" id="home">
+    <div class="wall"></div>
+    <h1>
+      <span class="sr">Shukurov Humoyun</span>
+      <svg class="hum" viewBox="-297.5 -50 225 100" aria-hidden="true">
+        <path data-x="-270" pathLength="1" d="M-289-50V50M-251-50V50M-289 0H-251"/>
+        <path data-x="-199" pathLength="1" d="M-222-50V18.5A23 23 0 0 0-176 18.5V-50"/>
+        <path data-x="-114" pathLength="1" d="M-147 50V-25A16.5 16.5 0 0 1-114-25V50M-114-25A16.5 16.5 0 0 1-81-25V50"/>
+      </svg>
+      <svg class="yun" viewBox="72.5 -50 225 100" aria-hidden="true">
+        <path data-x="110" pathLength="1" d="M81-50V-21.5A29 29 0 0 0 139-21.5V-50M110 7.5V50"/>
+        <path data-x="191" pathLength="1" d="M168-50V18.5A23 23 0 0 0 214 18.5V-50"/>
+        <path data-x="266" pathLength="1" d="M243 50V-18.5A23 23 0 0 1 289-18.5V50"/>
+      </svg>
+    </h1>
+    <div class="robot" aria-hidden="true">
+      <img src="/robot.webp" alt="" width="1215" height="1350">
+      <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" loading-anim-type="none" events-target="global"></spline-viewer>
     </div>
-    <div>
-      <p class="about-text reveal" data-i18n="aboutText">
-        Full-stack dasturchi (Node.js / React / TypeScript). Tijorat loyihalarini ishlab chiqish, maʼlumotlar
-        bazasini loyihalash va backend xizmatlarini optimallashtirish boʻyicha tajribaga egaman. Najot Taʼlim
-        markazida 1 yildan buyon talabalarga Full Stack dasturlashni oʻrgataman va shu bilan birga bir nechta
-        startaplar uchun backend qismini ishlab chiqishda ishtirok etganman. Shuningdek, YTT kompaniyasida va frilans loyihalarda 8 oy dasturchi va Project Manager sifatida ishlaganman hamda Claude Academy’ning Claude Code 101 sertifikatiga egaman. Boshqa odamlarning kodini tez tushunaman, jamoada
-        ishlay olaman va texnik darajamni doimiy oshirib boraman.
-      </p>
-      <div class="stats-grid">
-        <div class="stat-card reveal"><p class="value">Najot Taʼlim</p><p class="label" data-i18n="statMentor">MENTOR</p></div>
-        <div class="stat-card reveal"><p class="value" data-i18n="stat5mo">1 yil+</p><p class="label" data-i18n="statCommercial">TIJORAT TAJRIBA</p></div>
-        <div class="stat-card reveal"><p class="value" data-i18n="stat8mo">8 oy</p><p class="label" data-i18n="statDev">DASTURCHI · YTT / FRILANS</p></div>
-        <a class="stat-card reveal" href="https://academy.claude.com/badges/71268031-119d-4194-ba89-dd7a45a40818" target="_blank" rel="noopener"><p class="value">Claude Code 101</p><p class="label" data-i18n="statCert">SERTIFIKAT · CLAUDE ACADEMY ↗</p></a>
-        <div class="stat-card reveal"><p class="value">5</p><p class="label" data-i18n="statLive">JONLI LOYIHA</p></div>
-        <div class="stat-card reveal"><p class="value" data-i18n="statCity">Toshkent</p><p class="label" data-i18n="statCountry">OʻZBEKISTON</p></div>
+    <div class="hero-text">
+      <p class="hero-role rise" data-i18n="heroRoleWord">Fullstack dasturchi</p>
+    </div>
+    <div class="hero-side">
+      <a class="btn rise" href="/rezyume.html" data-i18n="btnResume">Rezyumeni koʻrish</a>
+      <a class="btn btn-line rise" href="https://t.me/Humoyun_Mirzo07" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span><b>JavaScript</b><b>TypeScript</b><b>Python</b><b>C</b><b>Node.js</b><b>Express.js</b><b>NestJS</b><b>React</b><b>Next.js</b><b>HTML</b><b>CSS</b><b>Tailwind CSS</b><b>SQL</b><b>PostgreSQL</b><b>MySQL</b><b>Supabase</b><b>Prisma</b><b>Docker</b><b>Git</b><b>Linux</b><b>REST API</b><b>OpenAI API</b></span>
       </div>
     </div>
-  </div>
-</section>
+  </header>
+
+  <section id="about" class="about wrap">
+    <div>
+      <h2 class="big"><span data-i18n="aboutHeading">Kim man?</span></h2>
+      <p class="about-text" data-i18n="aboutText">Backendʼni Node.js, NestJS va PostgreSQLʼda, frontendʼni React va Next.jsʼda yozaman. 5 ta real loyihani boshqarganman, bir nechta startapning backendʼida qatnashganman. AI vositalaridan ishni tezlashtirish va kodni optimallashtirish uchun foydalanaman.</p>
+    </div>
+    <figure class="face"><img src="/avatar.jpg" alt="Shukurov Humoyun" width="320" height="320"></figure>
+    <dl class="facts">
+      <div><dd data-i18n="stat5mo">1 yil+</dd><dt data-i18n="statCommercial">Tijorat tajriba</dt></div>
+      <div><dd data-i18n="stat8mo">8 oy</dd><dt data-i18n="statDev">Dasturchi va project manager, YTT va frilans</dt></div>
+      <div><dd>Najot Taʼlim</dd><dt data-i18n="statMentor">Full Stack mentor, 1 yil</dt></div>
+      <div><dd data-i18n="statSold">2 ta sotilgan loyiha</dd><dt data-i18n="statSoldNames">MAGI va Biznes ERP</dt></div>
+      <div><dd><a class="line-link" href="https://academy.claude.com/badges/71268031-119d-4194-ba89-dd7a45a40818" target="_blank" rel="noopener">Claude Code 101</a></dd><dt data-i18n="statCert">Sertifikat, Claude Academy</dt></div>
+      <div><dd data-i18n="statCity">Toshkent</dd><dt data-i18n="statJob">Toʻliq va yarim ish kuni, loyiha asosida</dt></div>
+    </dl>
+  </section>
+</div>
 
 <section id="projects" class="section-projects">
-  <div class="wrap">
-    <div class="projects-head">
-      <div>
-        <p class="eyebrow" style="color:var(--crimson)" data-i18n="projectsEyebrow">Loyihalar</p>
-        <h2 class="display" data-i18n="projectsH2">Amaliyotda sinalgan loyihalar</h2>
-      </div>
-      <div class="filter-row" role="tablist" aria-label="Loyihalarni filtrlash">
-        <button type="button" class="filter-btn active" data-filter="All">All</button>
-        <button type="button" class="filter-btn" data-filter="Fullstack">Fullstack</button>
-        <button type="button" class="filter-btn" data-filter="Frontend">Frontend</button>
-        <button type="button" class="filter-btn" data-filter="AI">AI / Next.js</button>
-      </div>
-    </div>
+  <div class="wrap projects-head">
+    <h2 class="big"><span data-i18n="navProjects">Loyihalar</span></h2>
+  </div>
 
-    <div class="project-grid" id="project-grid">
-      <a class="project-card surface-cyan reveal" data-cats="Fullstack AI" href="/magi.html">
+  <div class="project-grid" id="project-grid">
+    <a class="project-card" href="/magi.html">
+      <div class="project-in">
         <div class="project-thumb"><img src="/projects/project-magi.jpg" alt="MAGI loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
         <div class="project-body">
-          <div class="project-meta"><span class="cat">Fullstack</span><span>2026</span></div>
           <h3 class="project-title">MAGI</h3>
-          <p class="project-desc" data-i18n="project5Desc">Universitet va oʻquv markazlari uchun imtihon va oʻquv jarayonini boshqarish platformasi: guruhlar, dars jadvali, imtihon va uy vazifalari, avtomatik baholash, reyting va bildirishnomalar. Oʻqituvchi va direktor uchun admin panel hamda imtihon tuzish, maʼlumotlarni toʻldirishda yordam beradigan Magi AI yordamchisi bor.</p>
+          <p class="project-kind" data-i18n="kindSold">Sotilgan loyiha</p>
+          <p class="project-desc" data-i18n="project5Desc">Universitet va oʻquv markazlari uchun imtihon va oʻquv jarayonini boshqarish platformasi. Imtihon tuzishda Magi AI yordam beradi.</p>
           <div class="project-foot">
-            <p class="project-stack">Node.js · Express · PostgreSQL · Next.js · TypeScript · OpenAI</p>
-            <div class="project-links">
-              <span class="mono" data-i18n="detailsLabel">Batafsil →</span>
-              <span class="mono" data-i18n="privateLabel">Sotilgan loyiha · havola yopiq</span>
-            </div>
+            <p class="project-work"><span data-i18n="workLabel">Mening ishim</span><b data-i18n="work5">Backend va REST API, talaba sayti, admin panel, AI yordamchi</b></p>
+            <p class="project-stack">Node.js, Express, PostgreSQL, Next.js, TypeScript, OpenAI</p>
+            <p class="project-links"><strong data-i18n="detailsLabel">Batafsil</strong></p>
           </div>
         </div>
-      </a>
-
-      <a class="project-card surface-ink reveal" data-cats="Fullstack AI" href="https://the-winner-frontend.vercel.app" target="_blank" rel="noopener">
-        <div class="project-thumb"><img src="/projects/project-thewinner.jpg" alt="TheWinner loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
-        <div class="project-body">
-          <div class="project-meta"><span class="cat">Fullstack</span><span>2026</span></div>
-          <h3 class="project-title">TheWinner<span class="sub">(Najot Taʼlim)</span></h3>
-          <p class="project-desc" data-i18n="project1Desc">Gamifikatsiyalangan taʼlim platformasi: testlar, oʻyinlar, reyting jadvali, guruhlar hamda XP va daraja tizimi.</p>
-          <div class="project-foot">
-            <p class="project-stack">Next.js · React · TypeScript</p>
-            <div class="project-links">
-              <span class="mono" data-i18n="visitLabel">Saytni koʻrish ↗</span>
-              <span class="mono" data-i18n="codeLabel">Kod · GitHub</span>
-            </div>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card surface-gold reveal" data-cats="Frontend AI" href="https://taam-frontend.vercel.app" target="_blank" rel="noopener">
-        <div class="project-thumb"><img src="/projects/project-taam.jpg" alt="Taam loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
-        <div class="project-body">
-          <div class="project-meta"><span class="cat">Frontend</span><span>2026</span></div>
-          <h3 class="project-title">Taam</h3>
-          <p class="project-desc" data-i18n="project2Desc">Restoranlarni kashf etish va bron qilish platformasi: Taam AI tavsiyalari, toifalar boʻyicha filtr, reyting va sharhlar.</p>
-          <div class="project-foot">
-            <p class="project-stack">Next.js · React</p>
-            <div class="project-links">
-              <span class="mono" data-i18n="visitLabel">Saytni koʻrish ↗</span>
-            </div>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card surface-cyan reveal" data-cats="Frontend" href="https://building-frontend-three.vercel.app" target="_blank" rel="noopener">
-        <div class="project-thumb"><img src="/projects/project-buildfinder.jpg" alt="BuildFinder loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
-        <div class="project-body">
-          <div class="project-meta"><span class="cat">Frontend</span><span>2026</span></div>
-          <h3 class="project-title">BuildFinder</h3>
-          <p class="project-desc" data-i18n="project3Desc">Qurilish materiallari uchun onlayn doʻkon: mahsulot katalogi, savat, buyurtmalar, sharhlar va xaritada yetkazib berish.</p>
-          <div class="project-foot">
-            <p class="project-stack">React · TypeScript · Tailwind CSS</p>
-            <div class="project-links">
-              <span class="mono" data-i18n="visitLabel">Saytni koʻrish ↗</span>
-              <span class="mono" data-i18n="codeLabel">Kod · GitHub</span>
-            </div>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card surface-plum reveal" data-cats="Fullstack AI" href="https://unim-beta.vercel.app" target="_blank" rel="noopener">
-        <div class="project-thumb"><img src="/projects/project-unim.jpg" alt="Unim loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
-        <div class="project-body">
-          <div class="project-meta"><span class="cat">Fullstack</span><span>2026</span></div>
-          <h3 class="project-title">Unim</h3>
-          <p class="project-desc" data-i18n="project4Desc">Oʻzbekistondagi barcha dorilarni nazorat qiladigan, kundalik sogʻliq yordamchisi — mutaxassislardan onlayn tavsiyalar va AI yordamchisi bilan.</p>
-          <div class="project-foot">
-            <p class="project-stack">Node.js · React · AI</p>
-            <div class="project-links">
-              <span class="mono" data-i18n="visitLabel">Saytni koʻrish ↗</span>
-            </div>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card surface-gold reveal" data-cats="Fullstack" href="/biznes-erp.html">
+      </div>
+    </a>
+    <a class="project-card" href="/biznes-erp.html">
+      <div class="project-in">
         <div class="project-thumb"><img src="/projects/project-biznes-erp.jpg" alt="Biznes ERP loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
         <div class="project-body">
-          <div class="project-meta"><span class="cat">Fullstack</span><span>2026</span></div>
           <h3 class="project-title">Biznes ERP</h3>
-          <p class="project-desc" data-i18n="project6Desc">Doʻkon va kichik bizneslar uchun ERP tizimi: kassa (POS), ombor va shtrix-kodlar, sotuv va mijozlar, yetkazib beruvchilar, moliya, onlayn doʻkon va obuna asosidagi mijozlarni boshqarish paneli.</p>
+          <p class="project-kind" data-i18n="kindSold">Sotilgan loyiha</p>
+          <p class="project-desc" data-i18n="project6Desc">Doʻkon va kichik bizneslar uchun ERP tizimi: kassa, ombor, sotuv va moliya.</p>
           <div class="project-foot">
-            <p class="project-stack">NestJS · Prisma · PostgreSQL · React · TypeScript</p>
-            <div class="project-links">
-              <span class="mono" data-i18n="detailsLabel">Batafsil →</span>
-              <span class="mono" data-i18n="privateLabel">Sotilgan loyiha · havola yopiq</span>
-            </div>
+            <p class="project-work"><span data-i18n="workLabel">Mening ishim</span><b data-i18n="work6">Backend va frontend</b></p>
+            <p class="project-stack">NestJS, Prisma, PostgreSQL, React, TypeScript</p>
+            <p class="project-links"><strong data-i18n="detailsLabel">Batafsil</strong></p>
           </div>
         </div>
-      </a>
-    </div>
+      </div>
+    </a>
+    <a class="project-card" href="https://the-winner-frontend.vercel.app" target="_blank" rel="noopener">
+      <div class="project-in">
+        <div class="project-thumb"><img src="/projects/project-thewinner.jpg" alt="TheWinner loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
+        <div class="project-body">
+          <h3 class="project-title">TheWinner</h3>
+          <p class="project-kind" data-i18n="kindNajot">Najot Taʼlim, ishlab turibdi</p>
+          <p class="project-desc" data-i18n="project1Desc">Gamifikatsiyalangan taʼlim platformasi: testlar, oʻyinlar, reyting va XP tizimi.</p>
+          <div class="project-foot">
+            <p class="project-work"><span data-i18n="workLabel">Mening ishim</span><b data-i18n="work1">Loyihani toʻliq ishlab chiqish va boshqarish</b></p>
+            <p class="project-stack">Next.js, React, TypeScript</p>
+            <p class="project-links"><strong data-i18n="visitLabel">Saytni koʻrish</strong></p>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a class="project-card" href="https://building-frontend-three.vercel.app" target="_blank" rel="noopener">
+      <div class="project-in">
+        <div class="project-thumb"><img src="/projects/project-buildfinder.jpg" alt="BuildFinder loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
+        <div class="project-body">
+          <h3 class="project-title">BuildFinder</h3>
+          <p class="project-kind" data-i18n="kindLive">Ishlab turibdi</p>
+          <p class="project-desc" data-i18n="project3Desc">Qurilish materiallari uchun onlayn doʻkon, xaritada yetkazib berish bilan.</p>
+          <div class="project-foot">
+            <p class="project-work"><span data-i18n="workLabel">Mening ishim</span><b data-i18n="work3">Backend va frontend, loyihani boshqarish</b></p>
+            <p class="project-stack">React, TypeScript, Tailwind CSS</p>
+            <p class="project-links"><strong data-i18n="visitLabel">Saytni koʻrish</strong></p>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a class="project-card" href="https://unim-beta.vercel.app" target="_blank" rel="noopener">
+      <div class="project-in">
+        <div class="project-thumb"><img src="/projects/project-unim.jpg" alt="Unim loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
+        <div class="project-body">
+          <h3 class="project-title">Unim</h3>
+          <p class="project-kind" data-i18n="kindDemo">Demo</p>
+          <p class="project-desc" data-i18n="project4Desc">Kundalik sogʻliq yordamchisi: dorilar nazorati, mutaxassis tavsiyalari va AI yordamchi.</p>
+          <div class="project-foot">
+            <p class="project-work"><span data-i18n="workLabel">Mening ishim</span><b data-i18n="work4">Backend API dizayni va API controllerlar</b></p>
+            <p class="project-stack">Node.js, React, AI</p>
+            <p class="project-links"><strong data-i18n="visitLabel">Saytni koʻrish</strong></p>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a class="project-card" href="https://taam-frontend.vercel.app" target="_blank" rel="noopener">
+      <div class="project-in">
+        <div class="project-thumb"><img src="/projects/project-taam.jpg" alt="Taam loyihasining koʻrinishi" loading="lazy" width="1024" height="640"></div>
+        <div class="project-body">
+          <h3 class="project-title">Taam</h3>
+          <p class="project-kind" data-i18n="kindStartup">Startap</p>
+          <p class="project-desc" data-i18n="project2Desc">Restoranlarni topish va bron qilish platformasi, Taam AI tavsiyalari bilan.</p>
+          <div class="project-foot">
+            <p class="project-work"><span data-i18n="workLabel">Mening ishim</span><b data-i18n="work2">3 kishilik jamoada Node.js backend va dizayn koordinatsiyasi</b></p>
+            <p class="project-stack">Node.js, Next.js, React, AI</p>
+            <p class="project-links"><strong data-i18n="visitLabel">Saytni koʻrish</strong></p>
+          </div>
+        </div>
+      </div>
+    </a>
   </div>
 </section>
 
 <section id="skills" class="section-skills">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="skillsEyebrow">Koʻnikmalar</p>
-    <h2 class="display" data-i18n="skillsH2">Texnik toʻplam</h2>
-    <p class="section-sub" data-i18n="skillsSub">Loyihalarda muntazam foydalanadigan tillar, freymvorklar va vositalar.</p>
-
+    <h2 class="big"><span data-i18n="navSkills">Koʻnikmalar</span></h2>
     <div class="skills-groups">
-      <div class="skill-group acc-gold reveal">
-        <h4 data-i18n="skillGroupArch">Arxitektura</h4>
-        <div class="tags"><span class="tag">Vertical Slice</span><span class="tag">Layer Architecture</span><span class="tag">MVVM</span></div>
-      </div>
-      <div class="skill-group acc-cyan reveal">
-        <h4 data-i18n="skillGroupLangs">Dasturlash tillari</h4>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">C</span></div>
-      </div>
-      <div class="skill-group acc-crimson reveal">
+      <div class="skill-group">
         <h4>Backend</h4>
         <div class="tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">NestJS</span></div>
       </div>
-      <div class="skill-group acc-gold reveal">
+      <div class="skill-group">
         <h4>Frontend</h4>
         <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Tailwind CSS</span></div>
       </div>
-      <div class="skill-group acc-cyan reveal">
+      <div class="skill-group">
         <h4 data-i18n="skillGroupDb">Maʼlumotlar bazasi</h4>
         <div class="tags"><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Supabase</span><span class="tag">Prisma</span></div>
       </div>
-      <div class="skill-group acc-crimson reveal">
-        <h4 data-i18n="skillGroupDevops">DevOps va vositalar</h4>
-        <div class="tags"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">Vercel</span><span class="tag">Railway</span></div>
-      </div>
-      <div class="skill-group acc-gold reveal">
+      <div class="skill-group">
         <h4 data-i18n="skillGroupApi">API va tizimlar</h4>
         <div class="tags"><span class="tag">REST API</span><span class="tag">Web API</span><span class="tag">ERP tizimlari</span><span class="tag">OpenAI API</span></div>
       </div>
+      <div class="skill-group">
+        <h4 data-i18n="skillGroupDevops">DevOps va vositalar</h4>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">Vercel</span><span class="tag">Railway</span></div>
+      </div>
+      <div class="skill-group">
+        <h4 data-i18n="skillGroupLangs">Dasturlash tillari</h4>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">C</span></div>
+      </div>
+      <div class="skill-group">
+        <h4 data-i18n="skillGroupArch">Arxitektura</h4>
+        <div class="tags"><span class="tag">Vertical Slice</span><span class="tag">Layer Architecture</span><span class="tag">MVVM</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="traits" class="section-traits">
+<footer class="site-footer" id="contact">
   <div class="wrap">
-    <p class="eyebrow" style="color:var(--crimson)" data-i18n="traitsEyebrow">Shaxsiy fazilatlar</p>
-    <h2 class="display" data-i18n="traitsH2">Ishda meni ajratib turadigan narsalar</h2>
-    <div class="traits-grid">
-      <div class="trait reveal"><h3 data-i18n="trait1">Tez oʻrganish</h3><p data-i18n="trait1Body">Yangi texnologiya yoki kod bazasini qisqa vaqtda oʻzlashtiraman.</p></div>
-      <div class="trait reveal"><h3 data-i18n="trait2">Muammolarni hal qilish</h3><p data-i18n="trait2Body">Murakkab vazifani kichik qismlarga boʻlib, izchil yechaman.</p></div>
-      <div class="trait reveal"><h3 data-i18n="trait3">Jamoada ishlash</h3><p data-i18n="trait3Body">Boshqalarning kodini tez tushunaman va jamoaviy ishlab chiqishda faolman.</p></div>
-      <div class="trait reveal"><h3 data-i18n="trait4">Izlanuvchanlik</h3><p data-i18n="trait4Body">Texnik darajamni doimiy oshirib boraman — yangi vositalarni kuzataman.</p></div>
-      <div class="trait reveal"><h3 data-i18n="trait5">Kreativ yondashish</h3><p data-i18n="trait5Body">Standart yechim bilan cheklanmay, maqsadga eng mos yoʻlni qidiraman.</p></div>
-      <div class="trait reveal"><h3 data-i18n="trait6">Oʻziga ishonch</h3><p data-i18n="trait6Body">Olgan ishimga masʼuliyat bilan yondashaman va oxirigacha yetkazaman.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="section-contact">
-  <div class="wrap contact-grid">
-    <div>
-      <p class="eyebrow" data-i18n="contactEyebrow">Bogʻlanish</p>
-      <h2 class="display" data-i18n="contactH2">Loyiha boshlaymizmi?</h2>
-      <p class="contact-sub" data-i18n="contactSub">Fullstack yondashuv kerak boʻlgan loyihangiz bormi? Xabar yozing — bir kun ichida javob beraman.</p>
-      <div class="contact-info">
-        <a href="https://t.me/Humoyun_Mirzo07" target="_blank" rel="noopener">Telegram — @Humoyun_Mirzo07</a>
-        <a href="tel:+998949334969">+998 94 933 49 69</a>
-        <span class="loc" data-i18n="statCityFull">Toshkent, Oʻzbekiston</span>
-      </div>
-    </div>
-
-    <div>
-      <form class="contact-form" id="contact-form" novalidate>
-        <div class="field">
-          <label for="c-name" data-i18n="formName">Ism</label>
-          <input id="c-name" type="text" maxlength="100" data-i18n-placeholder="formNamePh" placeholder="Ismingiz">
-          <p class="field-error" id="err-name" hidden></p>
-        </div>
-        <div class="field">
-          <label for="c-message" data-i18n="formMessage">Xabar</label>
-          <textarea id="c-message" rows="4" maxlength="1000" data-i18n-placeholder="formMessagePh" placeholder="Loyihangiz haqida qisqacha yozing..."></textarea>
-          <p class="field-error" id="err-message" hidden></p>
-        </div>
-        <button type="submit" class="contact-submit" id="contact-submit" data-i18n="formSubmit">Telegram orqali yuborish →</button>
-      </form>
-
-      <div class="contact-result" id="contact-sent" hidden>
-        <p class="tag-line" data-i18n="formSentTag">TELEGRAM OCHILDI</p>
-        <h3 data-i18n="formSentTitle">Deyarli tayyor!</h3>
-        <p data-i18n="formSentBody">Telegramda chatim xabaringiz yozilgan holda ochildi — faqat «Yuborish» tugmasini bosing.</p>
-        <button type="button" id="contact-again" data-i18n="formAgain">Yana xabar yozish</button>
-      </div>
-
-      <div class="contact-result" id="contact-failed" hidden>
-        <h3 data-i18n="formErrorTitle">Xatolik yuz berdi</h3>
-        <p data-i18n="formErrorBody">Xabar yuborilmadi. Internet aloqasini tekshirib, qayta urinib koʻring.</p>
-        <button type="button" id="contact-retry" data-i18n="formRetry">Qayta urinish</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="footer-credit"><span data-i18n="footerDirected">Humoyun Shukurov — Fullstack dasturchi</span><br><span class="accent" data-i18n="footerProduced">Barcha huquqlar himoyalangan</span> · © 2026</p>
-    <div class="footer-strip">
-      <span data-i18n="footerStackFront">Frontend — React</span>
-      <span aria-hidden="true">·</span>
-      <span data-i18n="footerStackBack">Backend — Node.js</span>
-      <span aria-hidden="true">·</span>
-      <span data-i18n="footerStackTypes">Types — TypeScript</span>
-      <span aria-hidden="true">·</span>
-      <span data-i18n="footerStackDesign">Design — Technicolor</span>
-    </div>
     <div class="footer-links">
+      <a href="tel:+998949334969">+998 94 933 49 69</a>
+      <a href="https://t.me/Humoyun_Mirzo07" target="_blank" rel="noopener">Telegram</a>
       <a href="https://github.com/humoyunshukurov" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/humoyun-shukurov-3b12393b7/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://t.me/Humoyun_Mirzo07" target="_blank" rel="noopener">Telegram</a>
-      <a href="tel:+998949334969">+998 94 933 49 69</a>
-      <a class="to-top" href="#home" data-i18n-aria-label="toTopLabel" aria-label="Yuqoriga qaytish">
-        <span data-i18n="toTopLabel">Yuqoriga qaytish</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
-      </a>
     </div>
   </div>
+  <div class="footer-mark">
+    <svg class="hum" viewBox="-297.5 -50 225 100" aria-hidden="true">
+      <path data-x="-270" pathLength="1" d="M-289-50V50M-251-50V50M-289 0H-251"/>
+      <path data-x="-199" pathLength="1" d="M-222-50V18.5A23 23 0 0 0-176 18.5V-50"/>
+      <path data-x="-114" pathLength="1" d="M-147 50V-25A16.5 16.5 0 0 1-114-25V50M-114-25A16.5 16.5 0 0 1-81-25V50"/>
+    </svg>
+    <a class="to-top" href="#home" data-i18n-aria-label="toTopLabel" aria-label="Yuqoriga qaytish">
+      <svg class="ring" viewBox="-63.5 -63.5 127 127" aria-hidden="true"><circle r="55" pathLength="1"/></svg>
+      <canvas aria-hidden="true"></canvas>
+    </a>
+    <svg class="yun" viewBox="72.5 -50 225 100" aria-hidden="true">
+      <path data-x="110" pathLength="1" d="M81-50V-21.5A29 29 0 0 0 139-21.5V-50M110 7.5V50"/>
+      <path data-x="191" pathLength="1" d="M168-50V18.5A23 23 0 0 0 214 18.5V-50"/>
+      <path data-x="266" pathLength="1" d="M243 50V-18.5A23 23 0 0 1 289-18.5V50"/>
+    </svg>
+  </div>
+  <p class="wrap footer-note">© 2026 Humoyun Shukurov</p>
 </footer>
 
-<script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.99/build/spline-viewer.js"></script>
-<script type="module">
-  // hide the "Built with Spline" badge
-  customElements.whenDefined("spline-viewer").then(() => {
-    const v = document.querySelector("spline-viewer");
-    const hide = () => v?.shadowRoot?.querySelector("#logo")?.remove();
-    v?.addEventListener("load-complete", () => { hide(); v.parentElement.classList.add("ready"); });
-    setTimeout(hide, 3000);
-  });
-</script>
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
 <script>
 (function(){
   var STRINGS = {
     uz: {
+      work6: "Backend va frontend",
+      work5: "Backend va REST API, talaba sayti, admin panel, AI yordamchi",
+      work4: "Backend API dizayni va API controllerlar",
+      work3: "Backend va frontend, loyihani boshqarish",
+      work2: "3 kishilik jamoada Node.js backend va dizayn koordinatsiyasi",
+      work1: "Loyihani toʻliq ishlab chiqish va boshqarish",
+      kindStartup: "Startap",
+      kindDemo: "Demo",
+      kindNajot: "Najot Taʼlim, ishlab turibdi",
+      kindLive: "Ishlab turibdi",
+      kindSold: "Sotilgan loyiha",
+      workLabel: "Mening ishim",
+      statJob: "Toʻliq va yarim ish kuni, loyiha asosida",
+      statSoldNames: "MAGI va Biznes ERP",
+      statSold: "2 ta sotilgan loyiha",
       themeToggleLabel: "Ochiq/qorongʻi rejimni almashtirish",
-      themeLabel: "Tungi",
       navAbout: "Men haqimda",
       navProjects: "Loyihalar",
       navSkills: "Koʻnikmalar",
-      navTraits: "Fazilatlar",
       navContact: "Bogʻlanish",
-      navResume: "Rezyume ↗",
-      heroAvailable: "Yangi loyihalar uchun ochiqman",
+      navResume: "Rezyume",
       heroRoleWord: "Fullstack dasturchi",
-      heroTagline: "Node.js, React va TypeScript asosida ishonchli, zamonaviy va kengaytiriladigan veb-ilovalar yarataman.",
-      heroMeta: "TOSHKENT, OʻZBEKISTON · NAJOT TAʼLIM MENTOR · 1 YIL TAJRIBA",
       btnResume: "Rezyumeni koʻrish",
-      btnContact: "Bogʻlanish",
-      aboutEyebrow: "Men haqimda",
       aboutHeading: "Kim man?",
-      aboutText: "Full-stack dasturchi (Node.js / React / TypeScript). Tijorat loyihalarini ishlab chiqish, maʼlumotlar bazasini loyihalash va backend xizmatlarini optimallashtirish boʻyicha tajribaga egaman. Najot Taʼlim markazida 1 yildan buyon talabalarga Full Stack dasturlashni oʻrgataman va shu bilan birga bir nechta startaplar uchun backend qismini ishlab chiqishda ishtirok etganman. Shuningdek, YTT kompaniyasida va frilans loyihalarda 8 oy dasturchi va Project Manager sifatida ishlaganman hamda Claude Academy’ning Claude Code 101 sertifikatiga egaman. Boshqa odamlarning kodini tez tushunaman, jamoada ishlay olaman va texnik darajamni doimiy oshirib boraman.",
-      statMentor: "MENTOR",
+      aboutText: "Backendʼni Node.js, NestJS va PostgreSQLʼda, frontendʼni React va Next.jsʼda yozaman. 5 ta real loyihani boshqarganman, bir nechta startapning backendʼida qatnashganman. AI vositalaridan ishni tezlashtirish va kodni optimallashtirish uchun foydalanaman.",
+      statMentor: "Full Stack mentor, 1 yil",
       stat5mo: "1 yil+",
-      statCommercial: "TIJORAT TAJRIBA",
-      statLive: "JONLI LOYIHA",
+      statCommercial: "Tijorat tajriba",
       stat8mo: "8 oy",
-      statDev: "DASTURCHI · YTT / FRILANS",
-      statCert: "SERTIFIKAT · CLAUDE ACADEMY ↗",
+      statDev: "Dasturchi va project manager, YTT va frilans",
+      statCert: "Sertifikat, Claude Academy",
       statCity: "Toshkent",
-      statCountry: "OʻZBEKISTON",
-      statCityFull: "Toshkent, Oʻzbekiston",
-      projectsEyebrow: "Loyihalar",
-      projectsH2: "Amaliyotda sinalgan loyihalar",
-      project1Desc: "Gamifikatsiyalangan taʼlim platformasi: testlar, oʻyinlar, reyting jadvali, guruhlar hamda XP va daraja tizimi.",
-      project2Desc: "Restoranlarni kashf etish va bron qilish platformasi: Taam AI tavsiyalari, toifalar boʻyicha filtr, reyting va sharhlar.",
-      project3Desc: "Qurilish materiallari uchun onlayn doʻkon: mahsulot katalogi, savat, buyurtmalar, sharhlar va xaritada yetkazib berish.",
-      project4Desc: "Oʻzbekistondagi barcha dorilarni nazorat qiladigan, kundalik sogʻliq yordamchisi — mutaxassislardan onlayn tavsiyalar va AI yordamchisi bilan.",
-      project5Desc: "Universitet va oʻquv markazlari uchun imtihon va oʻquv jarayonini boshqarish platformasi: guruhlar, dars jadvali, imtihon va uy vazifalari, avtomatik baholash, reyting va bildirishnomalar. Oʻqituvchi va direktor uchun admin panel hamda imtihon tuzish, maʼlumotlarni toʻldirishda yordam beradigan Magi AI yordamchisi bor.",
-      project6Desc: "Doʻkon va kichik bizneslar uchun ERP tizimi: kassa (POS), ombor va shtrix-kodlar, sotuv va mijozlar, yetkazib beruvchilar, moliya, onlayn doʻkon va obuna asosidagi mijozlarni boshqarish paneli.",
-      detailsLabel: "Batafsil →",
-      privateLabel: "Sotilgan loyiha · havola yopiq",
-      startupSub: "(Startap)",
-      visitLabel: "Saytni koʻrish ↗",
-      codeLabel: "Kod · GitHub",
-      skillsEyebrow: "Koʻnikmalar",
-      skillsH2: "Texnik toʻplam",
-      skillsSub: "Loyihalarda muntazam foydalanadigan tillar, freymvorklar va vositalar.",
+      project1Desc: "Gamifikatsiyalangan taʼlim platformasi: testlar, oʻyinlar, reyting va XP tizimi.",
+      project2Desc: "Restoranlarni topish va bron qilish platformasi, Taam AI tavsiyalari bilan.",
+      project3Desc: "Qurilish materiallari uchun onlayn doʻkon, xaritada yetkazib berish bilan.",
+      project4Desc: "Kundalik sogʻliq yordamchisi: dorilar nazorati, mutaxassis tavsiyalari va AI yordamchi.",
+      project5Desc: "Universitet va oʻquv markazlari uchun imtihon va oʻquv jarayonini boshqarish platformasi. Imtihon tuzishda Magi AI yordam beradi.",
+      project6Desc: "Doʻkon va kichik bizneslar uchun ERP tizimi: kassa, ombor, sotuv va moliya.",
+      detailsLabel: "Batafsil",
+      visitLabel: "Saytni koʻrish",
       skillGroupArch: "Arxitektura",
       skillGroupLangs: "Dasturlash tillari",
       skillGroupDb: "Maʼlumotlar bazasi",
       skillGroupDevops: "DevOps va vositalar",
       skillGroupApi: "API va tizimlar",
-      traitsEyebrow: "Shaxsiy fazilatlar",
-      traitsH2: "Ishda meni ajratib turadigan narsalar",
-      trait1: "Tez oʻrganish",
-      trait1Body: "Yangi texnologiya yoki kod bazasini qisqa vaqtda oʻzlashtiraman.",
-      trait2: "Muammolarni hal qilish",
-      trait2Body: "Murakkab vazifani kichik qismlarga boʻlib, izchil yechaman.",
-      trait3: "Jamoada ishlash",
-      trait3Body: "Boshqalarning kodini tez tushunaman va jamoaviy ishlab chiqishda faolman.",
-      trait4: "Izlanuvchanlik",
-      trait4Body: "Texnik darajamni doimiy oshirib boraman — yangi vositalarni kuzataman.",
-      trait5: "Kreativ yondashish",
-      trait5Body: "Standart yechim bilan cheklanmay, maqsadga eng mos yoʻlni qidiraman.",
-      trait6: "Oʻziga ishonch",
-      trait6Body: "Olgan ishimga masʼuliyat bilan yondashaman va oxirigacha yetkazaman.",
-      contactEyebrow: "Bogʻlanish",
-      contactH2: "Loyiha boshlaymizmi?",
-      contactSub: "Fullstack yondashuv kerak boʻlgan loyihangiz bormi? Xabar yozing — bir kun ichida javob beraman.",
-      formName: "Ism",
-      formNamePh: "Ismingiz",
-      formMessage: "Xabar",
-      formMessagePh: "Loyihangiz haqida qisqacha yozing...",
-      formSubmit: "Telegram orqali yuborish →",
-      tgHello: "Assalomu alaykum! 👋 Men {name}.",
-      tgFrom: "(portfolio sayti orqali)",
-      formSending: "Yuborilmoqda...",
-      formSentTag: "TELEGRAM OCHILDI",
-      formSentTitle: "Deyarli tayyor!",
-      formSentBody: "Telegramda chatim xabaringiz yozilgan holda ochildi — faqat «Yuborish» tugmasini bosing.",
-      formAgain: "Yana xabar yozish",
-      formErrorTitle: "Xatolik yuz berdi",
-      formErrorBody: "Xabar yuborilmadi. Internet aloqasini tekshirib, qayta urinib koʻring.",
-      formRetry: "Qayta urinish",
-      errNameMin: "Ismingizni kiriting (kamida 2 harf).",
-      errEmail: "Toʻgʻri email manzil kiriting.",
-      errMessageMin: "Xabar kamida 10 belgidan iborat boʻlsin.",
-      footerDirected: "Humoyun Shukurov — Fullstack dasturchi",
-      footerProduced: "Barcha huquqlar himoyalangan",
-      footerStackFront: "Frontend — React",
-      footerStackBack: "Backend — Node.js",
-      footerStackTypes: "Types — TypeScript",
-      footerStackDesign: "Dizayn — Technicolor",
       toTopLabel: "Yuqoriga qaytish"
     },
     ru: {
+      work6: "Backend и frontend",
+      work5: "Backend и REST API, сайт для студентов, админ-панель, AI-помощник",
+      work4: "Дизайн backend API и API-контроллеры",
+      work3: "Backend и frontend, управление проектом",
+      work2: "Backend на Node.js и координация дизайна в команде из 3 человек",
+      work1: "Полная разработка и управление проектом",
+      kindStartup: "Стартап",
+      kindDemo: "Демо",
+      kindNajot: "Najot Taʼlim, работает",
+      kindLive: "Работает",
+      kindSold: "Проданный проект",
+      workLabel: "Моя работа",
+      statJob: "Полная и частичная занятость, проектная работа",
+      statSoldNames: "MAGI и Biznes ERP",
+      statSold: "2 проданных проекта",
       themeToggleLabel: "Переключить светлую/тёмную тему",
-      themeLabel: "Тёмная",
       navAbout: "Обо мне",
       navProjects: "Проекты",
       navSkills: "Навыки",
-      navTraits: "Качества",
       navContact: "Связь",
-      navResume: "Резюме ↗",
-      heroAvailable: "Открыт для новых проектов",
+      navResume: "Резюме",
       heroRoleWord: "Fullstack разработчик",
-      heroTagline: "Создаю надёжные, современные и масштабируемые веб-приложения на Node.js, React и TypeScript.",
-      heroMeta: "ТАШКЕНТ, УЗБЕКИСТАН · МЕНТОР NAJOT TAʼLIM · 1 ГОД ОПЫТА",
       btnResume: "Смотреть резюме",
-      btnContact: "Связаться",
-      aboutEyebrow: "Обо мне",
       aboutHeading: "Кто я?",
-      aboutText: "Full-stack разработчик (Node.js / React / TypeScript). Имею опыт коммерческой разработки, проектирования баз данных и оптимизации backend-сервисов. Уже год преподаю Full Stack разработку студентам в учебном центре Najot Taʼlim, а также участвовал в разработке backend-части для нескольких стартапов. Кроме того, 8 месяцев работал разработчиком и Project Manager в компании YTT и на фриланс-проектах, а также имею сертификат Claude Code 101 от Claude Academy. Быстро разбираюсь в чужом коде, умею работать в команде и постоянно повышаю свой технический уровень.",
-      statMentor: "МЕНТОР",
+      aboutText: "Пишу backend на Node.js, NestJS и PostgreSQL, frontend на React и Next.js. Руководил 5 реальными проектами и участвовал в backend-разработке нескольких стартапов. AI-инструменты использую, чтобы ускорять работу и оптимизировать код.",
+      statMentor: "Full Stack ментор, 1 год",
       stat5mo: "1 год+",
-      statCommercial: "КОММЕРЧ. ОПЫТ",
-      statLive: "ЖИВЫХ ПРОЕКТА",
-      stat8mo: "8 мес.",
-      statDev: "РАЗРАБОТЧИК · YTT / ФРИЛАНС",
-      statCert: "СЕРТИФИКАТ · CLAUDE ACADEMY ↗",
+      statCommercial: "Коммерческий опыт",
+      stat8mo: "8 месяцев",
+      statDev: "Разработчик и project manager, YTT и фриланс",
+      statCert: "Сертификат, Claude Academy",
       statCity: "Ташкент",
-      statCountry: "УЗБЕКИСТАН",
-      statCityFull: "Ташкент, Узбекистан",
-      projectsEyebrow: "Проекты",
-      projectsH2: "Проекты, проверенные в деле",
-      project1Desc: "Геймифицированная образовательная платформа: тесты, игры, таблица лидеров, группы, а также система XP и уровней.",
-      project2Desc: "Платформа для поиска и бронирования ресторанов: рекомендации Taam AI, фильтр по категориям, рейтинги и отзывы.",
-      project3Desc: "Интернет-магазин строительных материалов: каталог товаров, корзина, заказы, отзывы и доставка с картой.",
-      project4Desc: "Ежедневный помощник по здоровью, отслеживающий все лекарства в Узбекистане — с онлайн-рекомендациями специалистов и AI-помощником.",
-      project5Desc: "Платформа для управления экзаменами и учебным процессом в университетах и учебных центрах: группы, расписание, экзамены и домашние задания, автоматическая оценка, рейтинг и уведомления. Есть админ-панель для преподавателей и директора, а также ИИ-помощник Magi AI, который помогает составлять экзамены и заполнять данные.",
-      project6Desc: "ERP-система для магазинов и малого бизнеса: касса (POS), склад и штрихкоды, продажи и клиенты, поставщики, финансы, онлайн-магазин и панель управления клиентами по подписке.",
-      detailsLabel: "Подробнее →",
-      privateLabel: "Проданный проект · ссылка закрыта",
-      startupSub: "(Стартап)",
-      visitLabel: "Смотреть сайт ↗",
-      codeLabel: "Код · GitHub",
-      skillsEyebrow: "Навыки",
-      skillsH2: "Технический стек",
-      skillsSub: "Языки, фреймворки и инструменты, которые я регулярно использую в проектах.",
+      project1Desc: "Геймифицированная образовательная платформа: тесты, игры, рейтинг и система XP.",
+      project2Desc: "Платформа для поиска и бронирования ресторанов с рекомендациями Taam AI.",
+      project3Desc: "Интернет-магазин строительных материалов с доставкой по карте.",
+      project4Desc: "Ежедневный помощник по здоровью: учёт лекарств, рекомендации специалистов и AI-помощник.",
+      project5Desc: "Платформа для управления экзаменами и учебным процессом в университетах и учебных центрах. Составлять экзамены помогает Magi AI.",
+      project6Desc: "ERP-система для магазинов и малого бизнеса: касса, склад, продажи и финансы.",
+      detailsLabel: "Подробнее",
+      visitLabel: "Смотреть сайт",
       skillGroupArch: "Архитектура",
       skillGroupLangs: "Языки программирования",
       skillGroupDb: "Базы данных",
       skillGroupDevops: "DevOps и инструменты",
       skillGroupApi: "API и системы",
-      traitsEyebrow: "Личные качества",
-      traitsH2: "Что выделяет меня в работе",
-      trait1: "Быстрая обучаемость",
-      trait1Body: "Быстро осваиваю новые технологии и незнакомый код.",
-      trait2: "Решение проблем",
-      trait2Body: "Разбиваю сложную задачу на части и последовательно решаю.",
-      trait3: "Работа в команде",
-      trait3Body: "Быстро разбираюсь в чужом коде, активен в командной разработке.",
-      trait4: "Любознательность",
-      trait4Body: "Постоянно повышаю технический уровень — слежу за новыми инструментами.",
-      trait5: "Креативный подход",
-      trait5Body: "Не ограничиваюсь стандартным решением, ищу наиболее подходящий путь.",
-      trait6: "Уверенность в себе",
-      trait6Body: "Ответственно подхожу к работе и довожу её до конца.",
-      contactEyebrow: "Связь",
-      contactH2: "Начнём проект?",
-      contactSub: "Есть проект, где нужен fullstack-подход? Напишите — отвечу в течение дня.",
-      formName: "Имя",
-      formNamePh: "Ваше имя",
-      formMessage: "Сообщение",
-      formMessagePh: "Кратко опишите ваш проект...",
-      formSubmit: "Отправить в Telegram →",
-      tgHello: "Здравствуйте! 👋 Меня зовут {name}.",
-      tgFrom: "(через сайт-портфолио)",
-      formSending: "Отправка...",
-      formSentTag: "TELEGRAM ОТКРЫТ",
-      formSentTitle: "Почти готово!",
-      formSentBody: "В Telegram открылся мой чат с вашим сообщением — осталось нажать «Отправить».",
-      formAgain: "Написать ещё",
-      formErrorTitle: "Произошла ошибка",
-      formErrorBody: "Сообщение не отправлено. Проверьте соединение и попробуйте снова.",
-      formRetry: "Попробовать снова",
-      errNameMin: "Введите имя (минимум 2 буквы).",
-      errEmail: "Введите корректный email.",
-      errMessageMin: "Сообщение должно быть не короче 10 символов.",
-      footerDirected: "Humoyun Shukurov — Full-stack разработчик",
-      footerProduced: "Все права защищены",
-      footerStackFront: "Frontend — React",
-      footerStackBack: "Backend — Node.js",
-      footerStackTypes: "Типы — TypeScript",
-      footerStackDesign: "Дизайн — Technicolor",
       toTopLabel: "Наверх"
     },
     en: {
+      work6: "Backend and frontend",
+      work5: "Backend and REST API, student website, admin panel, AI assistant",
+      work4: "Backend API design and API controllers",
+      work3: "Backend and frontend, project management",
+      work2: "Node.js backend and design coordination in a team of 3",
+      work1: "Full development and project management",
+      kindStartup: "Startup",
+      kindDemo: "Demo",
+      kindNajot: "Najot Taʼlim, live",
+      kindLive: "Live",
+      kindSold: "Sold project",
+      workLabel: "My work",
+      statJob: "Full-time, part-time, project-based",
+      statSoldNames: "MAGI and Biznes ERP",
+      statSold: "2 projects sold",
       themeToggleLabel: "Toggle light/dark theme",
-      themeLabel: "Dark",
       navAbout: "About",
       navProjects: "Projects",
       navSkills: "Skills",
-      navTraits: "Traits",
       navContact: "Contact",
-      navResume: "Resume ↗",
-      heroAvailable: "Available for new projects",
+      navResume: "Resume",
       heroRoleWord: "Fullstack developer",
-      heroTagline: "I build reliable, modern, and scalable web applications with Node.js, React, and TypeScript.",
-      heroMeta: "TASHKENT, UZBEKISTAN · NAJOT TAʼLIM MENTOR · 1 YR EXPERIENCE",
       btnResume: "View résumé",
-      btnContact: "Contact",
-      aboutEyebrow: "About me",
       aboutHeading: "Who am I?",
-      aboutText: "Full-stack developer (Node.js / React / TypeScript) with experience in commercial development, database design, and backend service optimization. For the past year I've been teaching Full Stack development to students at the Najot Taʼlim center, and have also contributed to backend development for several startups. I also spent 8 months working as a developer and project manager at YTT and on freelance projects, and I hold the Claude Code 101 certificate from Claude Academy. I pick up unfamiliar code quickly, work well in a team, and keep sharpening my technical skills.",
-      statMentor: "MENTOR",
-      stat5mo: "1 yr+",
-      statCommercial: "COMMERCIAL EXP.",
-      statLive: "LIVE PROJECTS",
-      stat8mo: "8 mo",
-      statDev: "DEVELOPER · YTT / FREELANCE",
-      statCert: "CERTIFICATE · CLAUDE ACADEMY ↗",
+      aboutText: "I build backends with Node.js, NestJS, and PostgreSQL, and frontends with React and Next.js. I have led 5 real projects and worked on the backend of several startups. I use AI tools to speed up development and optimize code.",
+      statMentor: "Full Stack mentor, 1 year",
+      stat5mo: "1 year+",
+      statCommercial: "Commercial experience",
+      stat8mo: "8 months",
+      statDev: "Developer and project manager, YTT and freelance",
+      statCert: "Certificate, Claude Academy",
       statCity: "Tashkent",
-      statCountry: "UZBEKISTAN",
-      statCityFull: "Tashkent, Uzbekistan",
-      projectsEyebrow: "Projects",
-      projectsH2: "Projects proven in production",
-      project1Desc: "A gamified learning platform: quizzes, games, a leaderboard, groups, and an XP/level system.",
-      project2Desc: "A restaurant discovery and booking platform: Taam AI recommendations, category filters, ratings and reviews.",
-      project3Desc: "An online store for construction materials: product catalog, cart, orders, reviews, and map-based delivery.",
-      project4Desc: "A daily health assistant that tracks every medicine available in Uzbekistan, with online recommendations from specialists and an AI assistant.",
-      project5Desc: "An exam and learning management platform for universities and learning centers: groups, class timetables, exams and homework, automatic grading, rankings, and notifications. Includes an admin panel for teachers and directors, plus Magi AI, an assistant that helps build exams and fill in data.",
-      project6Desc: "An ERP system for shops and small businesses: point of sale, inventory with barcodes, sales and customers, suppliers, finance, an online store, and a panel for managing subscription clients.",
-      detailsLabel: "Details →",
-      privateLabel: "Sold project · link private",
-      startupSub: "(Startup)",
-      visitLabel: "Visit site ↗",
-      codeLabel: "Code · GitHub",
-      skillsEyebrow: "Skills",
-      skillsH2: "Technical stack",
-      skillsSub: "Languages, frameworks, and tools I use regularly across projects.",
+      project1Desc: "A gamified learning platform: quizzes, games, a leaderboard, and an XP system.",
+      project2Desc: "A restaurant discovery and booking platform with Taam AI recommendations.",
+      project3Desc: "An online store for construction materials with map-based delivery.",
+      project4Desc: "A daily health assistant: medicine tracking, specialist recommendations, and an AI assistant.",
+      project5Desc: "An exam and learning management platform for universities and learning centers. Magi AI helps build the exams.",
+      project6Desc: "An ERP system for shops and small businesses: point of sale, inventory, sales, and finance.",
+      detailsLabel: "Details",
+      visitLabel: "Visit site",
       skillGroupArch: "Architecture",
       skillGroupLangs: "Programming languages",
       skillGroupDb: "Databases",
       skillGroupDevops: "DevOps & tools",
       skillGroupApi: "APIs & systems",
-      traitsEyebrow: "Personal qualities",
-      traitsH2: "What sets me apart at work",
-      trait1: "Fast learner",
-      trait1Body: "I pick up new technology or an unfamiliar codebase quickly.",
-      trait2: "Problem-solving",
-      trait2Body: "I break a complex task into pieces and work through it methodically.",
-      trait3: "Teamwork",
-      trait3Body: "I understand other people's code quickly and stay active in team development.",
-      trait4: "Inquisitive mindset",
-      trait4Body: "I keep raising my technical level - watching for new tools worth learning.",
-      trait5: "Creative approach",
-      trait5Body: "I don't settle for the standard solution - I look for the best fit for the goal.",
-      trait6: "Self-confidence",
-      trait6Body: "I take ownership of what I'm given and see it through to the end.",
-      contactEyebrow: "Get in touch",
-      contactH2: "Let's Build",
-      contactSub: "Have a project that needs a fullstack approach? Send a message — I'll reply within a day.",
-      formName: "Name",
-      formNamePh: "Your name",
-      formMessage: "Message",
-      formMessagePh: "Briefly describe your project...",
-      formSubmit: "Send via Telegram →",
-      tgHello: "Hi! 👋 My name is {name}.",
-      tgFrom: "(via your portfolio site)",
-      formSending: "Sending...",
-      formSentTag: "TELEGRAM OPENED",
-      formSentTitle: "Almost done!",
-      formSentBody: "My Telegram chat just opened with your message filled in. Just tap Send.",
-      formAgain: "Send another message",
-      formErrorTitle: "Something went wrong",
-      formErrorBody: "The message wasn't sent. Check your connection and try again.",
-      formRetry: "Try again",
-      errNameMin: "Enter your name (at least 2 letters).",
-      errEmail: "Enter a valid email address.",
-      errMessageMin: "Message must be at least 10 characters.",
-      footerDirected: "Humoyun Shukurov — Full-stack developer",
-      footerProduced: "All rights reserved",
-      footerStackFront: "Frontend — React",
-      footerStackBack: "Backend — Node.js",
-      footerStackTypes: "Types — TypeScript",
-      footerStackDesign: "Design — Technicolor",
       toTopLabel: "Back to top"
     }
   };
 
   var LANG_KEY = 'hs-portfolio-lang';
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
-  var indicator = document.querySelector('.lang-indicator');
-
-  function setActiveLangUI(lang){
-    langBtns.forEach(function(b, i){
-      var on = b.getAttribute('data-lang') === lang;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on && indicator) indicator.style.transform = 'translateX(' + (i * 30) + 'px)';
-    });
-  }
 
   function applyLang(lang){
     var dict = STRINGS[lang] || STRINGS.uz;
@@ -1085,19 +696,14 @@
       var key = el.getAttribute('data-i18n-aria-label');
       if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
     });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
-      var key = el.getAttribute('data-i18n-placeholder');
-      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
-    });
     document.documentElement.setAttribute('lang', lang);
-    setActiveLangUI(lang);
+    langBtns.forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
   }
-
-  window.__hsDict = function(){
-    var lang = document.documentElement.getAttribute('lang') || 'uz';
-    return STRINGS[lang] || STRINGS.uz;
-  };
 
   var savedLang = null;
   try { savedLang = localStorage.getItem(LANG_KEY); } catch (e) {}
@@ -1113,135 +719,555 @@
 (function(){
   var root = document.documentElement;
   var btn = document.getElementById('theme-toggle');
-  if (!btn) return;
   var STORAGE_KEY = 'hs-site-theme';
 
-  function systemPrefersDark(){
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function isDarkNow(){
-    var explicit = root.getAttribute('data-theme');
-    if (explicit === 'dark') return true;
-    if (explicit === 'light') return false;
-    return systemPrefersDark();
-  }
+  function isDarkNow(){ return root.getAttribute('data-theme') !== 'light'; }
   function reflect(dark){
     btn.classList.toggle('is-dark', dark);
     btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  }
-
-  var saved = null;
-  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-  if (saved === 'dark' || saved === 'light') {
-    root.setAttribute('data-theme', saved);
   }
   reflect(isDarkNow());
 
   btn.addEventListener('click', function(){
     var next = isDarkNow() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    function apply(){
+      root.setAttribute('data-theme', next);
+      reflect(next === 'dark');
+    }
     try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
-    reflect(next === 'dark');
+    if (!document.startViewTransition || !root.classList.contains('anim')) return apply();
+    var r = btn.getBoundingClientRect();
+    var at = ' at ' + (r.left + r.width / 2) + 'px ' + (r.top + r.height / 2) + 'px)';
+    document.startViewTransition(apply).ready.then(function(){
+      root.animate(
+        { clipPath: ['circle(0px' + at, 'circle(' + Math.hypot(innerWidth, innerHeight) + 'px' + at] },
+        { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
   });
 })();
 
 (function(){
-  var grid = document.getElementById('project-grid');
-  if (!grid) return;
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
+  var nav = document.querySelector('.topnav'), last = scrollY;
+  function place(){
+    var y = scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    nav.classList.toggle('away', y > last && y > 200);
+    last = y;
+  }
+  addEventListener('scroll', place, { passive: true });
+  place();
+})();
 
-  buttons.forEach(function(b){
-    b.addEventListener('click', function(){
-      buttons.forEach(function(x){ x.classList.toggle('active', x === b); });
-      var filter = b.getAttribute('data-filter');
-      cards.forEach(function(card){
-        var cats = (card.getAttribute('data-cats') || '').split(' ');
-        card.hidden = filter !== 'All' && cats.indexOf(filter) === -1;
+(function(){
+  var track = document.querySelector('.strip-track');
+  while (track.children.length < 3) track.appendChild(track.children[0].cloneNode(true));
+})();
+
+/* robot ko'zlari: olti burchak LED nuqtalar, o'lchamlar asl videodan */
+window.LedEyes = function(canvas, pixelWidth, onDraw){
+  var W = 2886, H = 1628, DX = 92, DY = 80, ROWS = 16;
+  var EYES = [716, 2157], TOP = 634, BOTTOM = 938, HALF = 295;
+  var k = pixelWidth / W;
+  canvas.width = pixelWidth;
+  canvas.height = Math.round(H * k);
+  var c = canvas.getContext('2d', { alpha: false, willReadFrequently: true });
+
+  var dots = [];
+  for (var j = 0; j < ROWS; j++) {
+    for (var i = 0; i < 27 + j % 2; i++) dots.push({ x: (j % 2 ? 186 : 232) + i * DX, y: 186 + j * DY, i: i, j: j });
+  }
+
+  var s = { panel: 0, wide: 0, open: 0, x: 0, y: 0 };
+  var aim = { x: 0, y: 0 }, seen = 0;
+  var awake = false, busy = false, on = true, idle = false;
+  var text = null, jobs = [], raf = 0, last = 0, timer = 0, dirty = true;
+
+  function hex(x, y){
+    c.moveTo(x, y - 25);
+    c.lineTo(x + 21.7, y - 12.5);
+    c.lineTo(x + 21.7, y + 12.5);
+    c.lineTo(x, y + 25);
+    c.lineTo(x - 21.7, y + 12.5);
+    c.lineTo(x - 21.7, y - 12.5);
+    c.closePath();
+  }
+
+  function masks(){
+    var half = HALF * s.wide * (1 - .16 * Math.abs(s.x));
+    var top = TOP + (BOTTOM - 62 - TOP) * (1 - s.open);
+    return EYES.map(function(x){
+      return { x: x + s.x * 130, y: (top + BOTTOM) / 2 + s.y * 60, a: half, b: (BOTTOM - top) / 2 };
+    });
+  }
+  function gap(m, d){
+    var r = Math.min(m.a, m.b);
+    return Math.hypot(Math.max(Math.abs(d.x - m.x) - m.a + r, 0), Math.max(Math.abs(d.y - m.y) - m.b + r, 0)) - r;
+  }
+
+  function draw(){
+    var pair = s.wide > .02 && !text ? masks() : [];
+    var groups = {}, lit = [];
+    dots.forEach(function(d){
+      var v = 18 * s.panel;
+      if (text) { if (text.on(d)) return lit.push(d); }
+      pair.forEach(function(m){
+        var g = gap(m, d);
+        if (g < 28) lit.push(d);
+        v = Math.max(v, 18 + 120 * Math.exp(-Math.max(g, 12) / 52));
       });
+      v = Math.round(v / 3) * 3;
+      if (v) (groups[v] = groups[v] || []).push(d);
     });
-  });
-})();
 
-(function(){
-  var form = document.getElementById('contact-form');
-  if (!form) return;
-  var submitBtn = document.getElementById('contact-submit');
-  var sentBox = document.getElementById('contact-sent');
-  var failBox = document.getElementById('contact-failed');
-  var nameEl = document.getElementById('c-name');
-  var messageEl = document.getElementById('c-message');
-  var errName = document.getElementById('err-name');
-  var errMessage = document.getElementById('err-message');
-
-
-  function clearErrors(){
-    [errName, errMessage].forEach(function(el){ el.hidden = true; el.textContent = ''; });
-  }
-
-  function showResult(which){
-    form.hidden = true;
-    sentBox.hidden = which !== 'sent';
-    failBox.hidden = which !== 'error';
-  }
-
-  function resetToForm(){
-    form.hidden = false;
-    sentBox.hidden = true;
-    failBox.hidden = true;
-    clearErrors();
-  }
-
-  document.getElementById('contact-again').addEventListener('click', function(){
-    form.reset();
-    resetToForm();
-  });
-  document.getElementById('contact-retry').addEventListener('click', resetToForm);
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    clearErrors();
-    var dict = window.__hsDict ? window.__hsDict() : {};
-    var name = nameEl.value.trim();
-    var message = messageEl.value.trim();
-    var ok = true;
-
-    if (name.length < 2 || name.length > 100) {
-      errName.textContent = dict.errNameMin || 'Enter your name.';
-      errName.hidden = false;
-      ok = false;
-    }
-    if (message.length < 10 || message.length > 1000) {
-      errMessage.textContent = dict.errMessageMin || 'Message too short.';
-      errMessage.hidden = false;
-      ok = false;
-    }
-    if (!ok) return;
-
-    var text = (dict.tgHello || 'Hi! I am {name}.').replace('{name}', name) + '\n\n' + message + '\n\n' + (dict.tgFrom || '');
-    window.open('https://t.me/Humoyun_Mirzo07?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    showResult('sent');
-  });
-})();
-
-(function(){
-  var els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || !('IntersectionObserver' in window)) return;
-
-  els.forEach(function(el){ el.classList.add('reveal-pending'); });
-
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-visible');
-        io.unobserve(entry.target);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = '#000';
+    c.fillRect(0, 0, canvas.width, canvas.height);
+    c.setTransform(k, 0, 0, k, 0, 0);
+    Object.keys(groups).forEach(function(v){
+      c.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
+      c.beginPath();
+      groups[v].forEach(function(d){ hex(d.x, d.y); });
+      c.fill();
+    });
+    if (lit.length) {
+      c.save();
+      if (pair.length) {
+        c.beginPath();
+        pair.forEach(function(m){ c.roundRect(m.x - m.a, m.y - m.b, m.a * 2, m.b * 2, Math.min(m.a, m.b)); });
+        c.clip();
       }
+      c.fillStyle = '#fff';
+      c.beginPath();
+      lit.forEach(function(d){ hex(d.x, d.y); });
+      c.fill();
+      c.restore();
+    }
+    dirty = false;
+    if (onDraw) onDraw();
+  }
+
+  function tick(now){
+    var dt = Math.min(now - last, 60);
+    last = now;
+    var job = jobs[0];
+    if (job) {
+      job.t += dt;
+      var p = job.ms ? Math.min(job.t / job.ms, 1) : 1;
+      if (job.step) { job.step(1 - Math.pow(1 - p, 3), p); dirty = true; }
+      if (p === 1) { jobs.shift(); if (job.done) job.done(); }
+    }
+    var e = 1 - Math.exp(-dt / 80);
+    ['x', 'y'].forEach(function(a){
+      var by = aim[a] - s[a];
+      if (Math.abs(by) < .004 || !awake) return;
+      s[a] += by * e;
+      dirty = true;
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(function(el){ io.observe(el); });
+    if (dirty) draw();
+    var moving = awake && (Math.abs(aim.x - s.x) >= .004 || Math.abs(aim.y - s.y) >= .004);
+    raf = jobs.length || moving ? requestAnimationFrame(tick) : 0;
+  }
+  function run(){
+    if (raf || !on) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  function add(ms, step, done){ jobs.push({ t: 0, ms: ms, step: step, done: done }); run(); }
+
+  function close(){ add(100, function(e){ s.open = 1 - e; }); add(120); }
+  function open(ms, done){ add(ms, function(e){ s.open = e; }, done); }
+
+  // matnni panjaraga tushirish: 1px = 20 birlik
+  function stamp(word, size){
+    var b = document.createElement('canvas'), x = b.getContext('2d', { willReadFrequently: true });
+    var font = '700 ' + size + 'px Onest, Arial, sans-serif';
+    x.font = font;
+    b.width = Math.ceil(x.measureText(word).width);
+    b.height = size * 2;
+    x.font = font;
+    x.fillText(word, 0, size * 1.36);
+    var px = x.getImageData(0, 0, b.width, b.height).data;
+    return { width: b.width * 20, on: function(x, y){
+      var cx = Math.round(x / 20), cy = Math.round((y - 786) / 20) + size, sum = 0;
+      for (var yy = cy - 1; yy <= cy + 1; yy++) for (var xx = cx - 1; xx <= cx + 1; xx++) {
+        if (xx >= 0 && xx < b.width) sum += px[(yy * b.width + xx) * 4 + 3] || 0;
+      }
+      return sum > 1150;
+    } };
+  }
+  function show(step, ms, at){
+    var last = -1;
+    add(step * ms, function(e, p){
+      var i = Math.min(Math.floor(p * step), step - 1);
+      if (i !== last) text = { on: at(last = i) };
+    });
+  }
+
+  function nap(){
+    clearTimeout(timer);
+    if (!idle) return;
+    timer = setTimeout(function(){
+      if (awake && !busy && !jobs.length) {
+        if (performance.now() - seen > 6000 && Math.random() < .4) {
+          var side = Math.random() < .5 ? -.85 : .85, was = { x: aim.x, y: aim.y };
+          aim.x = side; aim.y = .5;
+          run();
+          setTimeout(function(){ if (aim.x === side) { aim.x = was.x; aim.y = was.y; run(); } }, 900);
+        } else eyes.blink();
+      }
+      nap();
+    }, 2400 + Math.random() * 3600);
+  }
+
+  var eyes = {
+    look: function(x, y){
+      aim.x = Math.max(-1, Math.min(1, x));
+      aim.y = Math.max(-1, Math.min(1, y));
+      seen = performance.now();
+      if (awake) run();
+    },
+    wake: function(){
+      if (awake) return;
+      add(360, function(e){ s.panel = e; });
+      add(240, function(e){ s.wide = e; });
+      open(380, function(){ awake = true; });
+    },
+    blink: function(){
+      if (!awake || busy || jobs.length) return;
+      close();
+      open(180);
+    },
+    // spell: harflar navbat bilan o'rtada chiqadi, aks holda matn o'ngdan chapga suriladi
+    say: function(word, spell){
+      if (!awake || busy) return;
+      busy = true;
+      close();
+      add(120, function(e){ s.wide = 1 - e; });
+      if (spell) {
+        var marks = word.split('').map(function(l){ return stamp(l, 74); });
+        show(marks.length * 4, 100, function(i){
+          var n = i >> 2, m = marks[n], gap = i % 4 === 3 && word[n] === word[n + 1];   // HELLO: ikki L ajralib tursin
+          return function(d){ return !gap && m.on(d.x - 1437 + m.width / 2, d.y); };
+        });
+      } else {
+        var t = stamp(word, 50);
+        show(28 + Math.ceil(t.width / DX), 45, function(i){
+          return function(d){ return t.on(d.x - 186 + (i - 27) * DX, d.y); };
+        });
+      }
+      add(0, null, function(){ text = null; });
+      add(200, function(e){ s.wide = e; });
+      open(260, function(){ busy = false; });
+    },
+    start: function(){ on = idle = true; nap(); run(); },
+    stop: function(){ on = idle = false; clearTimeout(timer); cancelAnimationFrame(raf); raf = 0; }
+  };
+  draw();
+  return eyes;
+};
+
+(function(){
+  var root = document.documentElement;
+  if (!root.classList.contains('anim')) return;
+  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('anim'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  var all = gsap.utils.toArray;
+  var hero = document.querySelector('.hero');
+  var wide = matchMedia('(min-width: 1024px)').matches;
+  var hover = matchMedia('(hover: hover)').matches;
+
+  /* ---- ism: chiziqlar yo'g'onligi ---- */
+  function lettering(box, ring){
+    var glyphs = all(box.querySelectorAll('.hum path, .yun path')).map(function(el){
+      return { el: el, x: +el.getAttribute('data-x'), w: 0, near: 0 };
+    });
+    var o = ring.querySelector('circle');
+    var me = { base: 2, out: 0, arc: 0, mx: 999, my: 999, live: true };
+    var last = {};
+
+    function set(el, key, v){
+      v = v.toFixed(2);
+      if (last[key] === v) return;
+      last[key] = v;
+      el.style.strokeWidth = v;
+    }
+    gsap.ticker.add(function(){
+      if (!me.live) return;
+      glyphs.forEach(function(g, i){
+        var dx = (me.mx - g.x) / 46, dy = Math.max(0, Math.abs(me.my) - 50) / 30;
+        g.near += (Math.exp(-dx * dx - dy * dy) - g.near) * .12;
+        set(g.el, i, me.base * (1 - .84 * g.near) * (1 - .88 * me.out));
+      });
+      set(o, 'o', me.base);
+    });
+
+    me.draw = function(){
+      var order = [glyphs[2].el, glyphs[3].el, glyphs[1].el, glyphs[4].el, glyphs[0].el, glyphs[5].el];
+      return gsap.timeline()
+        .fromTo(me, { arc: 0 }, { arc: 1, duration: 1, ease: 'power2.inOut',
+          onUpdate: function(){ o.style.strokeDasharray = me.arc + ' ' + (1 - me.arc); o.style.strokeDashoffset = me.arc / 2; },
+          onComplete: function(){ o.style.strokeDasharray = 'none'; } }, 0)
+        .fromTo(order, { strokeDasharray: '1 2', strokeDashoffset: 1.01 }, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut',
+          stagger: function(i){ return (i >> 1) * .12; },
+          onComplete: function(){ order.forEach(function(el){ el.style.strokeDasharray = 'none'; }); } }, .3);
+    };
+    me.swell = function(sec){ return gsap.to(me, { base: 17, duration: sec, ease: 'power3.inOut', overwrite: 'auto' }); };
+
+    if (hover) addEventListener('pointermove', function(e){
+      var r = ring.getBoundingClientRect(), u = box.querySelector('.hum').getBoundingClientRect().width / 225, b = box.querySelector('.hum').getBoundingClientRect();
+      me.mx = (e.clientX - r.left - r.width / 2) / u;
+      me.my = (e.clientY - b.top - b.height / 2) / u;
+    }, { passive: true });
+    new IntersectionObserver(function(e){ me.live = e[0].isIntersecting; }).observe(box);
+    return me;
+  }
+
+  /* ---- kirish ---- */
+  var name = lettering(hero, document.querySelector('.orbit .ring'));
+  var wall = document.querySelector('.wall');
+  var robot = document.querySelector('.robot');
+  var late = scrollY > 40 || location.hash.length > 1;
+
+  document.querySelector('.room').classList.add('on');
+  gsap.set(wall, { opacity: 0 });
+
+  // qora gradient pog'onali bo'lib ko'rinmasin
+  (function(){
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = c.height = 128;
+    var d = x.createImageData(128, 128);
+    for (var i = 0; i < d.data.length; i += 4) {
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255;
+      d.data[i + 3] = 7;
+    }
+    x.putImageData(d, 0, 0);
+    wall.style.backgroundImage = 'url(' + c.toDataURL() + '), var(--wall)';
+  })();
+
+  if (late) {
+    name.base = 17;
+    gsap.set(wall, { opacity: 1 });
+  } else {
+    name.draw();
+    gsap.from('.rise', { yPercent: 60, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', delay: .7 });
+    if (wide) {
+      gsap.to(wall, { opacity: .3, duration: 1.2, delay: .3 });
+      var wait = gsap.delayedCall(6, function(){ light(); robot.classList.add('still'); });
+    } else {
+      gsap.from(robot, { opacity: 0, duration: 1.2, delay: .5 });
+      gsap.delayedCall(.6, light);
+    }
+  }
+  function light(){
+    name.swell(1.4);
+    gsap.to(wall, { opacity: 1, duration: 1.8, ease: 'power2.inOut', overwrite: true });
+  }
+  document.addEventListener('robot-live', function(){
+    if (late) return;
+    wait.kill();
+    if (robot.classList.contains('still')) return;
+    gsap.from(robot, { opacity: 0, duration: .5 });
+    gsap.to(wall, { opacity: 1, duration: 2, delay: 1, ease: 'power2.inOut', overwrite: true });
+    gsap.delayedCall(1.15, function(){ name.swell(1.9); });
+  });
+
+  gsap.to(name, { out: 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '62% top', scrub: true } });
+
+  /* ---- ko'nikmalar lentasi ---- */
+  var tape = document.querySelector('.strip-track').getAnimations({ subtree: true });
+  var speed = { v: 1 };
+  ScrollTrigger.create({
+    trigger: hero, start: 0, end: 'bottom top',
+    onUpdate: function(self){
+      var v = Math.min(1 + Math.abs(self.getVelocity()) / 500, 4);
+      if (v < speed.v) return;
+      speed.v = v;
+      gsap.to(speed, { v: 1, duration: 1.2, ease: 'power2.out', overwrite: true, onUpdate: function(){
+        tape.forEach(function(a){ a.playbackRate = speed.v; });
+      } });
+    }
+  });
+
+  /* ---- men haqimda: halqa rasmga kelib tushadi ---- */
+  var face = document.querySelector('.face');
+  ScrollTrigger.create({
+    trigger: face,
+    start: function(){ return wide ? 'top top+=' + (86 + face.offsetWidth * .265) : 'top 70%'; },
+    end: 'max',
+    toggleClass: { targets: face, className: 'lit' }
+  });
+
+  /* ---- sarlavhalar ---- */
+  all('.big span').forEach(function(s){
+    gsap.from(s, { yPercent: 108, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: s.parentNode, start: 'top 90%', once: true } });
+  });
+  gsap.from('.facts > div', { opacity: 0, y: 26, duration: .7, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '.facts', start: 'top 82%', once: true } });
+
+  /* ---- loyihalar ---- */
+  if (matchMedia('(min-width: 960px) and (min-height: 680px)').matches) all('.project-card').forEach(function(card, i, cards){
+    if (!cards[i + 1]) return;
+    gsap.to(card.firstElementChild, { yPercent: -16, opacity: .12, ease: 'none',
+      scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
+  });
+  all('.project-thumb').forEach(function(box){
+    var img = box.firstElementChild, beam = document.createElement('i');
+    box.appendChild(beam);
+    gsap.set(img, { clipPath: 'inset(50% 0% 50% 0%)' });
+    gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 72%', once: true }, onComplete: function(){ beam.remove(); gsap.set(img, { clearProps: 'clipPath' }); } })
+      .fromTo(beam, { scaleX: 0 }, { scaleX: 1, duration: .4, ease: 'power3.inOut' })
+      .to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: .7, ease: 'expo.inOut' })
+      .to(beam, { opacity: 0, duration: .2 }, '<.1');
+  });
+
+  if (hover && wide) {
+    var peek = document.createElement('div');
+    peek.className = 'peek';
+    peek.setAttribute('aria-hidden', 'true');
+    peek.innerHTML = '<span></span>';
+    document.body.appendChild(peek);
+    var px = gsap.quickTo(peek, 'x', { duration: .5, ease: 'power3' }), py = gsap.quickTo(peek, 'y', { duration: .5, ease: 'power3' });
+    all('.project-card').forEach(function(card){
+      var box = card.querySelector('.project-thumb');
+      box.addEventListener('pointerenter', function(e){
+        peek.firstChild.textContent = card.querySelector('strong').textContent;
+        if (!peek.classList.contains('on')) { px(e.clientX, e.clientX); py(e.clientY, e.clientY); }
+        peek.classList.add('on');
+      });
+      box.addEventListener('pointermove', function(e){ px(e.clientX); py(e.clientY); });
+      box.addEventListener('pointerleave', function(){ peek.classList.remove('on'); });
+    });
+  }
+
+  /* ---- texnik to'plam ---- */
+  all('.skill-group').forEach(function(g){
+    all(g.querySelectorAll('.tag')).forEach(function(t, i){ t.style.setProperty('--n', i); });
+    ScrollTrigger.create({ trigger: g, start: 'top 74%', end: 'max', toggleClass: 'lit' });
+  });
+
+  /* ---- pastki qism ---- */
+  var foot = document.querySelector('.footer-mark');
+  var mark = lettering(foot, foot.querySelector('.ring'));
+  gsap.set(foot, { autoAlpha: 0 });
+  ScrollTrigger.create({ trigger: foot, start: 'top 92%', once: true, onEnter: function(){
+    gsap.set(foot, { autoAlpha: 1 });
+    mark.draw();
+    gsap.delayedCall(.7, function(){ mark.swell(1.3); });
+    if (eyes) gsap.delayedCall(1.2, function(){ eyes.wake(); eyes.start(); });
+  } });
+  var screen = foot.querySelector('canvas'), eyes = window.LedEyes && LedEyes(screen, Math.round(screen.offsetWidth * Math.min(devicePixelRatio, 2)));
+  if (eyes && hover) addEventListener('pointermove', function(e){
+    var r = screen.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < 0) return;
+    eyes.look((e.clientX - r.left - r.width / 2) / innerWidth * 2, (e.clientY - r.top - r.height / 2) / innerHeight * 2);
+  }, { passive: true });
+
+  document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  all('.lang-btn').forEach(function(b){
+    b.addEventListener('click', function(){ ScrollTrigger.refresh(); });
+  });
 })();
+</script>
+<script type="module">
+  const box = document.querySelector(".robot");
+  const hero = document.querySelector(".hero");
+  const root = document.documentElement;
+  const late = scrollY > 40 || location.hash.length > 1;
+  const hello = { uz: "SALOM", ru: "ПРИВЕТ", en: "HELLO" };
+
+  // ko'zlar 2886px videoda edi, har kadr qayta yuklanib sahifani qotirardi
+  function swapEyes(app) {
+    const holder = [...app._sharedAssetsManager.imageHolderCache.cache.values()].find((h) => h.isVideo);
+    const textures = () => Object.values(holder._cache).flatMap((a) => Object.values(a)).flatMap((b) => Object.values(b));
+    const video = holder.img;
+    const canvas = document.createElement("canvas");
+    const eyes = LedEyes(canvas, 900, () => textures().forEach((t) => { t.needsUpdate = true; }));
+    canvas.videoWidth = canvas.width;
+    canvas.videoHeight = canvas.height;
+    video.play = () => Promise.resolve();
+    video.pause();
+    video.onloadeddata = null;
+    holder.img = canvas;
+    textures().forEach((t) => { t.image = canvas; t.needsUpdate = true; });
+    if (video.src) { video.removeAttribute("src"); video.load(); }
+    return eyes;
+  }
+
+  if (root.classList.contains("anim") && matchMedia("(min-width: 1024px)").matches) {
+    const view = box.querySelector("spline-viewer");
+    const still = () => box.classList.contains("live") || box.classList.add("still");
+    let eyes = null;
+
+    view.addEventListener("load-complete", () => {
+      const app = view._spline;
+      view.shadowRoot.querySelector("#logo")?.remove();
+      try { eyes = swapEyes(app); } catch (e) { eyes = null; }
+
+      // kamera joyiga yetgach kanvasni toraytiramiz, bo'sh joyni chizmasin
+      const settle = () => {
+        if (app._camera.position.z < 999) return setTimeout(settle, 200);
+        box.classList.add("set");
+        app._viewportWidth = app.canvas.clientWidth;
+        app._viewportHeight = app.canvas.clientHeight;
+        app._resize();
+        app.render(performance.now());
+        setTimeout(check, 1500);
+      };
+      // kuchsiz videokartada sahifa qotmasin: o'rnida surati qoladi
+      const check = () => {
+        let n = 0, from = performance.now();
+        const step = () => {
+          if (scrollY > 300 || document.hidden) return;
+          if (++n < 15) return requestAnimationFrame(step);
+          if ((performance.now() - from) / n < 120) return;
+          seen.disconnect();
+          app.stop();
+          eyes?.stop();
+          box.classList.remove("live", "set");
+          box.classList.add("still");
+        };
+        requestAnimationFrame(step);
+      };
+      let seen;
+      const quick = late || box.classList.contains("still");
+      const show = () => {
+        box.classList.add("live");
+        document.dispatchEvent(new Event("robot-live"));
+        box.classList.remove("still", "set");
+        if (eyes) setTimeout(eyes.wake, 300);
+        setTimeout(settle, quick ? 0 : 3000);
+        seen = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) { app.play(); eyes?.start(); }
+          else { app.stop(); eyes?.stop(); }
+        });
+        seen.observe(hero);
+      };
+      // sahifa pastdan ochilsa yoki surat chiqib bo'lsa kameraning chekinishi kerak emas
+      const skip = () => {
+        if (app._camera.position.z > 999) return show();
+        if (app._lastTime) app._lastTime -= 5000;
+        requestAnimationFrame(skip);
+      };
+      quick ? skip() : show();
+    });
+
+    const head = (e) => {
+      const r = box.getBoundingClientRect();
+      return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height * .23, r.height];
+    };
+    addEventListener("pointermove", (e) => {
+      const [x, y] = head(e);
+      eyes?.look(x / (innerWidth * .3), Math.min(y / (innerHeight * .5), 0));   // pastga boshning o'zi egiladi
+    }, { passive: true });
+    hero.addEventListener("click", (e) => {
+      const [x, y, h] = head(e);
+      if (Math.hypot(x, y) < h * .12) eyes?.say(hello[root.lang] || hello.uz, true);
+    });
+
+    setTimeout(still, 9000);
+    setTimeout(() => import("https://unpkg.com/@splinetool/viewer@1.10.99/build/spline-viewer.js").catch(still), late ? 0 : 1300);
+  }
 </script>
 
 </body>
