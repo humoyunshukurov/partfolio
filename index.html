@@ -171,6 +171,12 @@
     height: calc(375 * var(--ru));
     pointer-events: none;
   }
+  /* gapirganda robot oldinga chiqadi, atrof qizil qorong'ilikka botadi */
+  .robot{ transform-origin: 50% 23%; transition: transform 1.2s cubic-bezier(.3, 0, .2, 1); }
+  .hero::after{ content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+    background: radial-gradient(ellipse 55% 60% at 50% 32%, rgba(150, 12, 12, .5), rgba(14, 2, 2, .95) 78%); }
+  .hero.talking::after{ opacity: 1; transition-duration: 6s; transition-timing-function: ease-in; }
+  .hero.talking .robot{ z-index: 6; transform: scale(1.32); transition-duration: 5s; }
   .robot img{ position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
   .robot spline-viewer{ display: none; }
   @media (min-width: 1024px){
@@ -779,7 +785,7 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
 
   var s = { panel: 0, wide: 0, open: 0, x: 0, y: 0 };
   var aim = { x: 0, y: 0 }, seen = 0;
-  var awake = false, busy = false, on = true, idle = false;
+  var awake = false, busy = false, on = true, idle = false, red = false;
   var text = null, jobs = [], raf = 0, last = 0, timer = 0, dirty = true;
 
   function hex(x, y){
@@ -836,7 +842,7 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
         pair.forEach(function(m){ c.roundRect(m.x - m.a, m.y - m.b, m.a * 2, m.b * 2, Math.min(m.a, m.b)); });
         c.clip();
       }
-      c.fillStyle = '#fff';
+      c.fillStyle = red ? '#ff2d2d' : '#fff';
       c.beginPath();
       lit.forEach(function(d){ hex(d.x, d.y); });
       c.fill();
@@ -958,6 +964,18 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
       add(0, null, function(){ text = null; });
       add(200, function(e){ s.wide = e; });
       open(260, function(){ busy = false; });
+    },
+    // gapirganda: ko'zlar o'rnida ovoz to'lqini, levels — markazdan chetga 0..1
+    talk: function(levels){
+      if (!awake) return;
+      if (!levels) { text = null; busy = red = false; draw(); return; }
+      busy = red = true;
+      text = { on: function(d){
+        var c = Math.min(Math.abs(d.x - 1451) / DX, levels.length - 1), n = Math.floor(c), f = c - n;
+        var v = levels[n] * (1 - f) + (levels[n + 1] || 0) * f;
+        return Math.abs(d.y - 786) < 30 + Math.pow(v, 1.4) * 560;
+      } };
+      draw();
     },
     start: function(){ on = idle = true; nap(); run(); },
     stop: function(){ on = idle = false; clearTimeout(timer); cancelAnimationFrame(raf); raf = 0; }
@@ -1173,7 +1191,7 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
   const hero = document.querySelector(".hero");
   const root = document.documentElement;
   const late = scrollY > 40 || location.hash.length > 1;
-  const hello = { uz: "SALOM", ru: "ПРИВЕТ", en: "HELLO" };
+  let eyes = null, robot = null, frozen = false;
 
   // ko'zlar 2886px videoda edi, har kadr qayta yuklanib sahifani qotirardi
   function swapEyes(app) {
@@ -1181,7 +1199,11 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
     const textures = () => Object.values(holder._cache).flatMap((a) => Object.values(a)).flatMap((b) => Object.values(b));
     const video = holder.img;
     const canvas = document.createElement("canvas");
-    const eyes = LedEyes(canvas, 900, () => textures().forEach((t) => { t.needsUpdate = true; }));
+    const eyes = LedEyes(canvas, 900, () => {
+      textures().forEach((t) => { t.needsUpdate = true; });
+      // qotib turganda faqat ko'zlar yangilanadi: vaqt o'tmaydi, qo'l-bosh joyida qoladi
+      if (frozen) { app._lastTime = performance.now(); app.render(app._lastTime); }
+    });
     canvas.videoWidth = canvas.width;
     canvas.videoHeight = canvas.height;
     video.play = () => Promise.resolve();
@@ -1196,10 +1218,9 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
   if (root.classList.contains("anim") && matchMedia("(min-width: 1024px)").matches) {
     const view = box.querySelector("spline-viewer");
     const still = () => box.classList.contains("live") || box.classList.add("still");
-    let eyes = null;
 
     view.addEventListener("load-complete", () => {
-      const app = view._spline;
+      const app = robot = view._spline;
       view.shadowRoot.querySelector("#logo")?.remove();
       try { eyes = swapEyes(app); } catch (e) { eyes = null; }
 
@@ -1237,7 +1258,7 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
         if (eyes) setTimeout(eyes.wake, 300);
         setTimeout(settle, quick ? 0 : 3000);
         seen = new IntersectionObserver(([e]) => {
-          if (e.isIntersecting) { app.play(); eyes?.start(); }
+          if (e.isIntersecting) { frozen || app.play(); eyes?.start(); }
           else { app.stop(); eyes?.stop(); }
         });
         seen.observe(hero);
@@ -1259,14 +1280,72 @@ window.LedEyes = function(canvas, pixelWidth, onDraw){
       const [x, y] = head(e);
       eyes?.look(x / (innerWidth * .3), Math.min(y / (innerHeight * .5), 0));   // pastga boshning o'zi egiladi
     }, { passive: true });
-    hero.addEventListener("click", (e) => {
-      const [x, y, h] = head(e);
-      if (Math.hypot(x, y) < h * .12) eyes?.say(hello[root.lang] || hello.uz, true);
-    });
 
     setTimeout(still, 9000);
     setTimeout(() => import("https://unpkg.com/@splinetool/viewer@1.10.99/build/spline-viewer.js").catch(still), late ? 0 : 1300);
   }
+
+  // robotga bosilsa ovoz; gapirayotganda ko'zlarda ovoz to'lqini
+  const voice = new Audio("/robot-voice.mp3");
+  voice.preload = "none";
+  let meter = null;
+  const onRobot = (e) => {
+    const r = box.getBoundingClientRect(), bottom = Math.min(r.bottom, hero.getBoundingClientRect().bottom);
+    return Math.abs(e.clientX - r.left - r.width / 2) < r.width * .3 && e.clientY > r.top && e.clientY < bottom;
+  };
+  const listen = () => {
+    const ctx = new AudioContext(), an = ctx.createAnalyser(), data = new Uint8Array(256);
+    an.fftSize = 512;
+    an.smoothingTimeConstant = .55;
+    ctx.createMediaElementSource(voice).connect(an);
+    an.connect(ctx.destination);
+    const levels = new Array(15).fill(0);
+    const tick = () => {
+      if (voice.paused) return eyes?.talk(null);
+      an.getByteFrequencyData(data);
+      // o'rtada past tovushlar, chetga qarab balandlari
+      for (let i = 0; i < levels.length; i++) levels[i] = data[2 + i * 4] / 255;
+      eyes?.talk(levels);
+      requestAnimationFrame(tick);
+    };
+    return { ctx, tick };
+  };
+  // gapirganda qo'llar pastga tushib turadi, keyin joyiga qaytadi
+  const down = { "Hand LEFT": ["z", -0.22], arm: ["x", -0.1], forearm: ["x", -0.25], elbow: ["y", 0.2] };
+  let bones = null, pose = null, run = 0;
+  const move = (to, done) => {
+    const id = ++run, from = bones.map((o) => o.rotation[down[o.name][0]]), t0 = performance.now();
+    const step = () => {
+      if (id !== run) return;
+      const k = Math.min((performance.now() - t0) / 700, 1), e = k * k * (3 - 2 * k);
+      bones.forEach((o, i) => { o.rotation[down[o.name][0]] = from[i] + (to[i] - from[i]) * e; o.updateMatrix(); });
+      robot._lastTime = performance.now();
+      robot.render(robot._lastTime);
+      k < 1 ? requestAnimationFrame(step) : done?.();
+    };
+    step();
+  };
+  const freeze = (on) => {
+    if (!robot || frozen === on || box.classList.contains("still")) return;
+    frozen = on;
+    robot.setGlobalEvents(!on);
+    if (!bones) { bones = []; robot._scene.traverse((o) => down[o.name] && bones.push(o)); }
+    if (on) {
+      robot.stop();
+      pose = bones.map((o) => o.rotation[down[o.name][0]]);
+      return move(bones.map((o) => down[o.name][1]));
+    }
+    move(pose, () => { robot._lastTime = performance.now(); robot.play(); });
+  };
+  voice.addEventListener("pause", () => { eyes?.talk(null); hero.classList.remove("talking"); freeze(false); });
+  hero.addEventListener("click", (e) => {
+    if (!onRobot(e)) return;
+    if (!voice.paused) { voice.pause(); voice.currentTime = 0; return; }
+    meter ??= listen();
+    meter.ctx.resume();
+    voice.play().then(() => { hero.classList.add("talking"); freeze(true); requestAnimationFrame(meter.tick); }).catch(() => {});
+  });
+  hero.addEventListener("pointermove", (e) => { hero.style.cursor = onRobot(e) ? "pointer" : ""; }, { passive: true });
 </script>
 
 </body>
