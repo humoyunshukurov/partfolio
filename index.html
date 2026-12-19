@@ -207,7 +207,7 @@
   .about{ position: relative; scroll-margin-top: calc(var(--rt) - var(--ap) - 2px); display: grid; grid-template-columns: 1fr calc(127 * var(--ru)) 1fr; column-gap: clamp(30px, 4.6vw, 96px); padding-top: var(--ap); padding-bottom: clamp(90px, 11vw, 190px); }
   .about-text{ margin-top: 1.5em; max-width: 36rem; font-size: clamp(1.03rem, 1.12vw, 1.3rem); line-height: 1.6; color: var(--room-mut); }
   .face{ position: relative; width: calc(83 * var(--ru)); height: calc(83 * var(--ru)); margin: calc(22 * var(--ru)); }
-  .face img{ width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .9s ease; }
+  .face img{ width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: filter .9s ease; }
   .anim .face:not(.lit) img{ filter: grayscale(1) brightness(.28); }
   .facts{ display: grid; gap: clamp(18px, 2vw, 30px); align-content: start; padding-top: .5em; }
   .facts > *{ display: block; text-decoration: none; }
@@ -220,8 +220,7 @@
   .project-card:nth-child(odd){ background: var(--slide-alt); }
   .project-in{ display: grid; gap: 28px; padding: 40px var(--g) 56px; }
   .project-thumb{ position: relative; aspect-ratio: 16/10; }
-  .project-thumb img{ width: 100%; height: 100%; object-fit: cover; border-radius: 6px; filter: grayscale(1) contrast(1.05); transition: filter .6s ease; }
-  @media (hover: hover){ .project-thumb:hover img{ filter: none; } }
+  .project-thumb img{ width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
   .project-body{ display: flex; flex-direction: column; }
   .project-title{ margin-left: -.06em; font-weight: 500; font-size: clamp(2.6rem, 5.2vw, 6.6rem); line-height: .94; letter-spacing: -.05em; }
   .project-kind{ margin-top: 1em; color: var(--mut); }
@@ -357,7 +356,7 @@
       <h2 class="big"><span data-i18n="aboutHeading">Kim man?</span></h2>
       <p class="about-text" data-i18n="aboutText">Backendʼni Node.js, NestJS va PostgreSQLʼda, frontendʼni React va Next.jsʼda yozaman. 5 ta real loyihani boshqarganman, bir nechta startapning backendʼida qatnashganman. AI vositalaridan ishni tezlashtirish va kodni optimallashtirish uchun foydalanaman.</p>
     </div>
-    <figure class="face"><img src="/avatar.jpg" alt="Shukurov Humoyun" width="320" height="320"></figure>
+    <figure class="face"><img src="/avatar.jpg?v=2" alt="Shukurov Humoyun" width="320" height="320"></figure>
     <dl class="facts">
       <div><dd data-i18n="stat5mo">1 yil+</dd><dt data-i18n="statCommercial">Tijorat tajriba</dt></div>
       <div><dd data-i18n="stat8mo">8 oy</dd><dt data-i18n="statDev">Dasturchi va project manager, YTT va frilans</dt></div>
